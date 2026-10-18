@@ -47,6 +47,7 @@ For a short, shareable address, use [paulf.xyz/media](https://paulf.xyz/media). 
 
 These are the official contact and profile links listed in the “let's work together” section of [paulfleury.com](https://paulfleury.com/#connect). For interviews, quotations, or permission requests, send a direct message through an available contact route and include your publication, topic, deadline, and intended format.
 
+- **Hollr:** [@paulfxyz](https://hollr.to/paulfxyz)
 - **Product Hunt:** [@paulfxyz](https://www.producthunt.com/@paulfxyz)
 - **GitHub:** [paulfxyz](https://github.com/paulfxyz)
 - **LinkedIn:** [paulfxyz](https://www.linkedin.com/in/paulfxyz)
