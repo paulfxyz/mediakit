@@ -15,14 +15,17 @@ The portrait is the human anchor, while the typography and marks provide structu
 | README header | 1600 × 600 | [PNG](../assets/graphics/paul-fleury-mediakit-header.png) · [WebP](../assets/graphics/paul-fleury-mediakit-header.webp) |
 | Project map | 1600 × 1120 | [PNG](../assets/graphics/paul-fleury-project-map.png) · [WebP](../assets/graphics/paul-fleury-project-map.webp) |
 | Social / editorial card | 1200 × 630 | [PNG](../assets/graphics/paul-fleury-social-card.png) · [WebP](../assets/graphics/paul-fleury-social-card.webp) |
+| Network reference, wide | 1600 × 1000 | [PNG](../assets/graphics/paul-fleury-network-reference.png) · [WebP](../assets/graphics/paul-fleury-network-reference.webp) |
+| Network reference, compact | 800 × 1260 | [PNG](../assets/graphics/paul-fleury-network-reference-compact.png) · [WebP](../assets/graphics/paul-fleury-network-reference-compact.webp) |
 
-The large dimensions of a layout do not mean a high-resolution portrait is included. Graphics use the same approved 512-pixel-or-smaller source, placed at or below its native size.
+The large dimensions of a layout do not mean a high-resolution portrait is included. Where a portrait appears, it uses the same approved 512-pixel-or-smaller source at or below its native size; the network graphics contain no portrait.
 
 ## Choosing a graphic
 
 - **README header:** Use it for a broad introduction to the kit, where its wide format has enough room to remain legible.
 - **Project map:** Use it when the distinction between the main business, advisory work, public-good work, and independent software is relevant.
 - **Social card:** Use it for a compact link preview or editorial introduction; avoid placing additional text over the portrait or the existing title.
+- **Network reference:** Use the wide version for a document and the compact version for a narrow layout. Both show a dated network reference, not an identity certificate; read the [network guide](NETWORK.md) and recheck the current manifest before allowlisting.
 
 The project map is a reference illustration, not a live dashboard. Check the linked documentation before describing a project as available, launched, funded, or complete.
 
@@ -39,7 +42,9 @@ The project map is a reference illustration, not a live dashboard. Check the lin
 
 Keep sufficient clear space around the mark, preserve its proportions, and use the supplied light or dark version rather than recolouring it. Do not imply that the mark certifies, endorses, or sponsors a third-party service.
 
-For a graphic, credit `Paul Fleury / mediakit` and link to the kit where practical. All marks and graphics are covered by the [limited media permission](../LICENSE), not by the MIT license for the build scripts.
+For a graphic, credit `Paul Fleury / mediakit` and link to the kit where practical. The core marks, header, project map, and social card remain under the [limited media permission](../LICENSE), not the tooling's MIT license.
+
+The new network-reference graphics have a narrow [operational sharing permission](../LICENSES/NETWORK-REFERENCE.txt) so they can accompany network-verification or allowlisting requests. That permission does not cover portraits or standalone reuse of the PF mark.
 
 ## Voice and naming
 

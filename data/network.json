@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "1.0",
+  "owner": "Paul Fleury",
+  "hostname": "paulfleury.network",
+  "manifestFile": "egress.json",
+  "documentation": "docs/NETWORK.md",
+  "licenseFile": "LICENSES/NETWORK-REFERENCE.txt",
+  "declaration": {
+    "effectiveAt": "2026-10-18T17:27:19Z",
+    "effectiveAtLocal": "2026-10-18T18:27:19+01:00",
+    "timezone": "Europe/Lisbon",
+    "scope": "This media-kit designation and its attribution notice, not a claim about the earliest deployment, allocation, or use of the IP.",
+    "priorUseNotice": "Activity before this effective time must not be attributed to Paul Fleury solely because the address is associated with him now. Paul does not assume responsibility for prior third-party use, previous allocations, or inherited IP reputation.",
+    "isPersonalAuthentication": false
+  },
+  "allowlisting": {
+    "ipv4Cidrs": ["151.243.225.214/32"],
+    "ipv6Cidrs": [],
+    "authenticationRequired": true,
+    "reviewChangesBeforeApplying": true,
+    "dropOnPtrMismatch": true,
+    "upstreamStaleAfterMonths": 12,
+    "upstreamStaleAt": "2027-10-18T08:42:12Z"
+  },
+  "upstream": {
+    "sourceOfTruth": "https://github.com/paulfxyz/megamesh/blob/main/egress.json",
+    "permalink": "https://github.com/paulfxyz/megamesh/blob/81b328cd43598c1554d52a47b88a0369d636cd5d/egress.json",
+    "revision": "81b328cd43598c1554d52a47b88a0369d636cd5d",
+    "gitBlobSha": "37d321b79629acac5dee3b38f107156e3360c6d2",
+    "sha256": "3f294719a12a77919199c19c09a03497b2514f8d25aec2966daea3e3e29ff859",
+    "fileLastChangedAt": "2026-10-18T08:42:12Z",
+    "copiedAt": "2026-10-18T17:34:43.831Z",
+    "copyIsVerbatim": true,
+    "license": "LICENSES/MEGAMESH-MIT.txt",
+    "licensePermalink": "https://github.com/paulfxyz/megamesh/blob/81b328cd43598c1554d52a47b88a0369d636cd5d/LICENSE"
+  },
+  "verification": {
+    "checkedOn": "2026-10-18",
+    "forwardIpv4": ["151.243.225.214"],
+    "reverseHostname": "paulfleury.network",
+    "publishedIpv6": [],
+    "sources": {
+      "A": "https://dns.google/resolve?name=paulfleury.network&type=A",
+      "AAAA": "https://dns.google/resolve?name=paulfleury.network&type=AAAA",
+      "PTR": "https://dns.google/resolve?name=214.225.243.151.in-addr.arpa&type=PTR"
+    },
+    "scope": "Dated public DNS observations, not continuous monitoring or proof of who generated traffic."
+  }
+}

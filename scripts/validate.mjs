@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
 import sharp from "sharp";
+import { loadNetworkReference } from "./network-reference.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const read = (name) => fs.readFile(path.join(root, name), "utf8");
@@ -36,6 +37,17 @@ for (const channel of profile.contact.channels) {
     assert((await read(doc)).includes(`(${channel.url})`), `${doc} omits ${channel.name}.`);
 }
 assert((await read(".github/ISSUE_TEMPLATE/config.yml")).includes(profile.contact.url), "Issue form contact directory differs.");
+const networkReference = await loadNetworkReference(root);
+for (const doc of ["README.md", "docs/NETWORK.md"]) {
+  const text = await read(doc);
+  for (const value of [
+    networkReference.network.hostname, networkReference.ipv4, networkReference.cidr,
+    networkReference.localTime, networkReference.utcTime,
+  ]) assert(text.includes(value), `${doc} omits the current network reference: ${value}`);
+}
+assert((await read("LICENSES/MEGAMESH-MIT.txt")).startsWith("MIT License"));
+assert((await read("LICENSES/NETWORK-REFERENCE.txt")).includes("network access-control administration"));
+assert((await read("LICENSE")).includes("Network-reference exception added 18 October 2026"));
 
 const expectedPortraits = [];
 for (const size of [128, 256, 512]) for (const ext of ["png", "jpg", "webp"])
@@ -52,6 +64,10 @@ for (const asset of manifest.files) {
   assert(!listed.has(asset.path), `Duplicate asset ${asset.path}`);
   assert(/^assets\/(portrait|brand|graphics)\/[^/]+$/.test(asset.path), "Unsafe asset path.");
   listed.add(asset.path);
+  const isNetworkGraphic = asset.path.startsWith("assets/graphics/paul-fleury-network-reference");
+  assert.equal(asset.license, isNetworkGraphic
+    ? "Paul Fleury Network Reference Permission 1.0" : "Paul Fleury Media Permission 1.0");
+  assert.equal(asset.licenseFile, isNetworkGraphic ? "LICENSES/NETWORK-REFERENCE.txt" : "LICENSE");
   const data = await fs.readFile(path.join(root, asset.path));
   assert.equal(asset.bytes, data.length, asset.path);
   assert.equal(asset.sha256, createHash("sha256").update(data).digest("hex"), `${asset.path} hash differs.`);
@@ -92,7 +108,7 @@ for (const group of ["portrait", "brand", "graphics"]) {
     assert(listed.has(`assets/${group}/${filename}`), `Unmanifested asset: ${filename}`);
   }
 }
-assert.equal(listed.size, 32, "Expected 16 portraits, 10 brand assets, and 6 graphics.");
+assert.equal(listed.size, 36, "Expected 16 portraits, 10 brand assets, and 10 graphics.");
 
 async function walk(folder) {
   const files = [];
@@ -134,3 +150,4 @@ assert((await read("LICENSE")).includes("GitHub"));
 assert((await read("LICENSE")).includes("Criticism is permitted"));
 console.log(`PASS: ${listed.size} assets; ${expectedPortraits.length} portrait exports; ${links} local links; ${(totalBytes / 1024).toFixed(0)} KiB of public assets.`);
 console.log("PASS: portrait dimensions, transparency, metadata, hashes, license boundaries, package privacy, and private-file scan.");
+console.log("PASS: egress mirror hash, exact-host CIDR, effective-time conversion, and provenance consistency (offline checks).");

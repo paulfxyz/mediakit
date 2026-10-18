@@ -25,6 +25,7 @@ The most useful first message explains the angle and intended audience, with a f
 - **A broader personal profile:** Start with [Life and work](LIFE-AND-WORK.md), which separates personal experience from professional credentials.
 - **A product story:** Use the [project index](PROJECTS.md), then check the relevant project's current first-party material.
 - **A visual:** Select the approved [portrait](PORTRAIT.md) or an appropriate [graphic](BRAND.md), depending on the available space and the purpose.
+- **A network-access request:** Use the [official VPN egress reference](NETWORK.md), with its dated declaration, copied manifest, and allowlisting checks. An IP address is not proof of personal identity or grounds to attribute earlier traffic to Paul.
 
 The short address for sharing the kit is [paulf.xyz/media](https://paulf.xyz/media). For image attribution and other reuse conditions, follow the credit requirements in [LICENSE](../LICENSE).
 

@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "kitVersion": "1.0.2",
+  "kitVersion": "1.1.0",
   "publicationStatus": "public",
   "sourceImageCount": 1,
   "maximumPortraitDimension": 512,
@@ -14,6 +14,7 @@
       "bytes": 64109,
       "sha256": "d2fce404fbccd2801b0503df08a70ce7ab211786e8cc5cbb2d5ee476942a13cf",
       "license": "Paul Fleury Media Permission 1.0",
+      "licenseFile": "LICENSE",
       "approvedImage": "portrait-01",
       "maximumDimension": 512
     },
@@ -26,6 +27,7 @@
       "bytes": 13546,
       "sha256": "ac1fabe3d96961079864ecd85e158102dbfe86ce0d002b0dfcec00db008ed6f8",
       "license": "Paul Fleury Media Permission 1.0",
+      "licenseFile": "LICENSE",
       "approvedImage": "portrait-01",
       "maximumDimension": 512
     },
@@ -38,6 +40,7 @@
       "bytes": 229774,
       "sha256": "fd1d069773306d2dfa3af4e68000d11bdc0dde7f03eed0309355c7332e0ae63a",
       "license": "Paul Fleury Media Permission 1.0",
+      "licenseFile": "LICENSE",
       "approvedImage": "portrait-01",
       "maximumDimension": 512
     },
@@ -50,6 +53,7 @@
       "bytes": 37058,
       "sha256": "c2ef1a18e78fca8007e17a3e6faee326750072bf2c04623224a3455b7eccacf7",
       "license": "Paul Fleury Media Permission 1.0",
+      "licenseFile": "LICENSE",
       "approvedImage": "portrait-01",
       "maximumDimension": 512
     },
@@ -62,6 +66,7 @@
       "bytes": 34646,
       "sha256": "640529759607c39649751e165758f8ed958913d27d12f042f5b968553fdf9185",
       "license": "Paul Fleury Media Permission 1.0",
+      "licenseFile": "LICENSE",
       "approvedImage": "portrait-01",
       "maximumDimension": 512
     },
@@ -74,6 +79,7 @@
       "bytes": 200967,
       "sha256": "0f84960c7ed7a5f239e856ccee829d960627586b678d2d067c4bd3932639c22e",
       "license": "Paul Fleury Media Permission 1.0",
+      "licenseFile": "LICENSE",
       "approvedImage": "portrait-01",
       "maximumDimension": 512
     },
@@ -86,6 +92,7 @@
       "bytes": 32786,
       "sha256": "f7e70fd17871a96457e7b4e038266a91d55a6b303d37bb76571a3d33fc3c3ff6",
       "license": "Paul Fleury Media Permission 1.0",
+      "licenseFile": "LICENSE",
       "approvedImage": "portrait-01",
       "maximumDimension": 512
     },
@@ -98,6 +105,7 @@
       "bytes": 4366,
       "sha256": "848f1f5805234d5956ddd967668224b567655fec7e655478c225d9729a45a737",
       "license": "Paul Fleury Media Permission 1.0",
+      "licenseFile": "LICENSE",
       "approvedImage": "portrait-01",
       "maximumDimension": 512
     },
@@ -110,6 +118,7 @@
       "bytes": 20299,
       "sha256": "6c6cfd25b7b255a87ef48652f6a786276e88e2f85c101ef19ff2314a3567ced9",
       "license": "Paul Fleury Media Permission 1.0",
+      "licenseFile": "LICENSE",
       "approvedImage": "portrait-01",
       "maximumDimension": 512
     },
@@ -122,6 +131,7 @@
       "bytes": 4618,
       "sha256": "839647ed3c79ec559af1d299cff895cbc90a6789317168d3ab00f3be3e8a3ec7",
       "license": "Paul Fleury Media Permission 1.0",
+      "licenseFile": "LICENSE",
       "approvedImage": "portrait-01",
       "maximumDimension": 512
     },
@@ -134,6 +144,7 @@
       "bytes": 14456,
       "sha256": "d92ceff6c2343a6c99121fcd1e208f91db4dc374f187a24eaa965ba01796beff",
       "license": "Paul Fleury Media Permission 1.0",
+      "licenseFile": "LICENSE",
       "approvedImage": "portrait-01",
       "maximumDimension": 512
     },
@@ -146,6 +157,7 @@
       "bytes": 72840,
       "sha256": "9670ed5149ab71790508016619c870f0a70dec6a5bab37aa5ed9b89ae075db9f",
       "license": "Paul Fleury Media Permission 1.0",
+      "licenseFile": "LICENSE",
       "approvedImage": "portrait-01",
       "maximumDimension": 512
     },
@@ -158,6 +170,7 @@
       "bytes": 15154,
       "sha256": "b1f536017a4b9b1897557e4fcd4e1bc2e41ffd23169e29c34bfed7ceea1080b6",
       "license": "Paul Fleury Media Permission 1.0",
+      "licenseFile": "LICENSE",
       "approvedImage": "portrait-01",
       "maximumDimension": 512
     },
@@ -170,6 +183,7 @@
       "bytes": 45614,
       "sha256": "9bfeca7bc470d4f2365c6bdddb4450940ad9f25f1301916bf36349da0774a930",
       "license": "Paul Fleury Media Permission 1.0",
+      "licenseFile": "LICENSE",
       "approvedImage": "portrait-01",
       "maximumDimension": 512
     },
@@ -182,6 +196,7 @@
       "bytes": 266235,
       "sha256": "b13ba941a556ca47381c9cc8c5d9f7dc4b5c73a38a4399b43ab55448bf8c475b",
       "license": "Paul Fleury Media Permission 1.0",
+      "licenseFile": "LICENSE",
       "approvedImage": "portrait-01",
       "maximumDimension": 512
     },
@@ -194,6 +209,7 @@
       "bytes": 44314,
       "sha256": "d45872af662fe842a86ab45b00a8c8d2a6b119db2dcace756d134f5dc6115761",
       "license": "Paul Fleury Media Permission 1.0",
+      "licenseFile": "LICENSE",
       "approvedImage": "portrait-01",
       "maximumDimension": 512
     },
@@ -205,7 +221,8 @@
       "height": 256,
       "bytes": 7662,
       "sha256": "8e52838c2c063ef1cceae6b181c7e52ea2bded9ac76e962bf1e740d7504eebcc",
-      "license": "Paul Fleury Media Permission 1.0"
+      "license": "Paul Fleury Media Permission 1.0",
+      "licenseFile": "LICENSE"
     },
     {
       "path": "assets/brand/mediakit-icon-128.png",
@@ -215,7 +232,8 @@
       "height": 128,
       "bytes": 1633,
       "sha256": "04f38408639fab32194340e68988d07eeb91ad3f377dfa078e6b0868bbdfde52",
-      "license": "Paul Fleury Media Permission 1.0"
+      "license": "Paul Fleury Media Permission 1.0",
+      "licenseFile": "LICENSE"
     },
     {
       "path": "assets/brand/mediakit-icon-16.png",
@@ -225,7 +243,8 @@
       "height": 16,
       "bytes": 315,
       "sha256": "01f306e3f219d5303570fdd0926b3f63e61c14a9860490d44a32aad3c55da4ed",
-      "license": "Paul Fleury Media Permission 1.0"
+      "license": "Paul Fleury Media Permission 1.0",
+      "licenseFile": "LICENSE"
     },
     {
       "path": "assets/brand/mediakit-icon-256.png",
@@ -235,7 +254,8 @@
       "height": 256,
       "bytes": 4360,
       "sha256": "ebc40c62041d18360b2fd356a415f65af5888a3d6d5df9dd58d77ab5772b7c1c",
-      "license": "Paul Fleury Media Permission 1.0"
+      "license": "Paul Fleury Media Permission 1.0",
+      "licenseFile": "LICENSE"
     },
     {
       "path": "assets/brand/mediakit-icon-32.png",
@@ -245,7 +265,8 @@
       "height": 32,
       "bytes": 455,
       "sha256": "ee968b3a22cfe5af937a5d0d3ce36a5063865378eaa424e846940b7e0cda6201",
-      "license": "Paul Fleury Media Permission 1.0"
+      "license": "Paul Fleury Media Permission 1.0",
+      "licenseFile": "LICENSE"
     },
     {
       "path": "assets/brand/mediakit-icon-64.png",
@@ -255,7 +276,8 @@
       "height": 64,
       "bytes": 813,
       "sha256": "0ea769567176aa2c5d3771e768ee9febbc46b71cc7ee54b5f11d33126fc9118a",
-      "license": "Paul Fleury Media Permission 1.0"
+      "license": "Paul Fleury Media Permission 1.0",
+      "licenseFile": "LICENSE"
     },
     {
       "path": "assets/brand/mediakit-mark-black.svg",
@@ -265,7 +287,8 @@
       "height": 128,
       "bytes": 361,
       "sha256": "d545c48650d27da63290cb8f961a5972b1bc260b2156e96966d5ebff41d224ee",
-      "license": "Paul Fleury Media Permission 1.0"
+      "license": "Paul Fleury Media Permission 1.0",
+      "licenseFile": "LICENSE"
     },
     {
       "path": "assets/brand/mediakit-mark-dark.svg",
@@ -275,7 +298,8 @@
       "height": 128,
       "bytes": 416,
       "sha256": "f2582c50341b48944f0ba76b4f7dbbcd666a130d8e94bd854dd82da13014a0c3",
-      "license": "Paul Fleury Media Permission 1.0"
+      "license": "Paul Fleury Media Permission 1.0",
+      "licenseFile": "LICENSE"
     },
     {
       "path": "assets/brand/mediakit-mark-light.svg",
@@ -285,7 +309,8 @@
       "height": 128,
       "bytes": 416,
       "sha256": "8c1deb1bfa284c5af088d976081759e83d644db415e0f1e08e052cafbe9b9746",
-      "license": "Paul Fleury Media Permission 1.0"
+      "license": "Paul Fleury Media Permission 1.0",
+      "licenseFile": "LICENSE"
     },
     {
       "path": "assets/brand/mediakit-mark-white.svg",
@@ -295,7 +320,8 @@
       "height": 128,
       "bytes": 361,
       "sha256": "446fbdc872c789822193286c89545891ee21b61a2662c86797447c8658ca40a5",
-      "license": "Paul Fleury Media Permission 1.0"
+      "license": "Paul Fleury Media Permission 1.0",
+      "licenseFile": "LICENSE"
     },
     {
       "path": "assets/graphics/paul-fleury-mediakit-header.png",
@@ -303,9 +329,10 @@
       "format": "png",
       "width": 1600,
       "height": 600,
-      "bytes": 159001,
-      "sha256": "cf44359d8f4f5aa17297b1c185da5c64fcffaa018593af330c9e8fdc3ae123db",
-      "license": "Paul Fleury Media Permission 1.0"
+      "bytes": 159030,
+      "sha256": "3dff1d507d6b31330cbeaf08ec66d2e0c52f08e499ae0e840f485396004a170b",
+      "license": "Paul Fleury Media Permission 1.0",
+      "licenseFile": "LICENSE"
     },
     {
       "path": "assets/graphics/paul-fleury-mediakit-header.webp",
@@ -313,9 +340,54 @@
       "format": "webp",
       "width": 1600,
       "height": 600,
-      "bytes": 52040,
-      "sha256": "cf633a54e53c41c859b32b04c3a990d9a8c414add5a614bf01e61d25b6ac3edf",
-      "license": "Paul Fleury Media Permission 1.0"
+      "bytes": 52060,
+      "sha256": "db3188ca4af51100c816199ee0cd92133c2f72b53a1e50ecd869885a26fa2b65",
+      "license": "Paul Fleury Media Permission 1.0",
+      "licenseFile": "LICENSE"
+    },
+    {
+      "path": "assets/graphics/paul-fleury-network-reference-compact.png",
+      "category": "graphics",
+      "format": "png",
+      "width": 800,
+      "height": 1260,
+      "bytes": 125130,
+      "sha256": "02db184d20c5407893721dd7bf6c8bbd83432c0fa424397c44b6200c845be4f0",
+      "license": "Paul Fleury Network Reference Permission 1.0",
+      "licenseFile": "LICENSES/NETWORK-REFERENCE.txt"
+    },
+    {
+      "path": "assets/graphics/paul-fleury-network-reference-compact.webp",
+      "category": "graphics",
+      "format": "webp",
+      "width": 800,
+      "height": 1260,
+      "bytes": 73728,
+      "sha256": "391d736e99cf87b6f1a3f3dc84f8ced092f6692c693d626c9090acd8de22f8b5",
+      "license": "Paul Fleury Network Reference Permission 1.0",
+      "licenseFile": "LICENSES/NETWORK-REFERENCE.txt"
+    },
+    {
+      "path": "assets/graphics/paul-fleury-network-reference.png",
+      "category": "graphics",
+      "format": "png",
+      "width": 1600,
+      "height": 1000,
+      "bytes": 138662,
+      "sha256": "348872099b55eacadc72af8df3fd427172a156799ee129ce720db335ba2892c3",
+      "license": "Paul Fleury Network Reference Permission 1.0",
+      "licenseFile": "LICENSES/NETWORK-REFERENCE.txt"
+    },
+    {
+      "path": "assets/graphics/paul-fleury-network-reference.webp",
+      "category": "graphics",
+      "format": "webp",
+      "width": 1600,
+      "height": 1000,
+      "bytes": 87366,
+      "sha256": "cfed904ad50e64e11ff5c3d90880a66450b7f095a30550237fd0956f37226da0",
+      "license": "Paul Fleury Network Reference Permission 1.0",
+      "licenseFile": "LICENSES/NETWORK-REFERENCE.txt"
     },
     {
       "path": "assets/graphics/paul-fleury-project-map.png",
@@ -325,7 +397,8 @@
       "height": 1120,
       "bytes": 164179,
       "sha256": "f76b17d7e3dacf31f34e5bef01722c91e706b4526831ddae9a1e3db959f6d7c3",
-      "license": "Paul Fleury Media Permission 1.0"
+      "license": "Paul Fleury Media Permission 1.0",
+      "licenseFile": "LICENSE"
     },
     {
       "path": "assets/graphics/paul-fleury-project-map.webp",
@@ -335,7 +408,8 @@
       "height": 1120,
       "bytes": 96478,
       "sha256": "52a4693281b1d56771d7223464f772f144768deb55b67d33dac88d3c32893e50",
-      "license": "Paul Fleury Media Permission 1.0"
+      "license": "Paul Fleury Media Permission 1.0",
+      "licenseFile": "LICENSE"
     },
     {
       "path": "assets/graphics/paul-fleury-social-card.png",
@@ -345,7 +419,8 @@
       "height": 630,
       "bytes": 117065,
       "sha256": "680fe5d67182db91edf35a3fb9c15caf4c5f81f34cabf887424d82226fc74b01",
-      "license": "Paul Fleury Media Permission 1.0"
+      "license": "Paul Fleury Media Permission 1.0",
+      "licenseFile": "LICENSE"
     },
     {
       "path": "assets/graphics/paul-fleury-social-card.webp",
@@ -355,7 +430,8 @@
       "height": 630,
       "bytes": 35550,
       "sha256": "bb0a5f0a55cf294193a12d6e9d3aa4faec49fc8ab58bd825938ff15aabe8214d",
-      "license": "Paul Fleury Media Permission 1.0"
+      "license": "Paul Fleury Media Permission 1.0",
+      "licenseFile": "LICENSE"
     }
   ]
 }

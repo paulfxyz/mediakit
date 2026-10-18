@@ -22,6 +22,7 @@
   <a href="docs/PORTRAIT.md">Portraits</a> ·
   <a href="docs/BIOGRAPHIES.md">Biographies</a> ·
   <a href="docs/PROJECTS.md">Projects</a> ·
+  <a href="docs/NETWORK.md">VPN egress</a> ·
   <a href="docs/BRAND.md">Graphics &amp; marks</a> ·
   <a href="LICENSE">Usage &amp; permissions</a> ·
   <a href="#official-contact-and-profiles">Contact</a>
@@ -38,6 +39,7 @@ For a short, shareable address, use [paulf.xyz/media](https://paulf.xyz/media). 
 - **Writing about me?** Start with the [copy-ready biographies](docs/BIOGRAPHIES.md) and [life and work](docs/LIFE-AND-WORK.md).
 - **Need a picture?** Use the [approved portrait](assets/portrait/paul-fleury-square-512.jpg), not an image found elsewhere. Read the [portrait guide](docs/PORTRAIT.md) and [media permission](LICENSE) first.
 - **Covering a project?** Consult the [project index](docs/PROJECTS.md); each product has its own website and licensing.
+- **Need to allowlist my VPN?** Use the [official network reference](docs/NETWORK.md) and the copied [`egress.json`](egress.json), with its effective time and verification rules.
 - **Looking for personal context?** Read [a note on privacy and public presence](docs/PERSONAL-STATEMENT.md), in my own voice.
 - **Need a different use?** Use an [official contact route](#official-contact-and-profiles) to request written permission for a use outside the [media permission](LICENSE).
 
@@ -72,6 +74,21 @@ The [biographies](docs/BIOGRAPHIES.md) offer a one-line introduction, short prof
 
 For the context behind how I manage my public presence, read [A note on privacy and public presence](docs/PERSONAL-STATEMENT.md), in my own words. The balance I choose today can change over time.
 
+## Official VPN egress
+
+`paulfleury.network` is my official public VPN egress hostname, with `151.243.225.214` as the published IPv4 address in this snapshot ([Megamesh manifest](https://github.com/paulfxyz/megamesh/blob/main/egress.json), [DNS](https://dns.google/resolve?name=paulfleury.network&type=A)). Companies, partners, and friends can use this reference for narrowly scoped allowlisting when needed, while retaining authentication.
+
+<picture>
+  <source media="(max-width: 640px)" srcset="assets/graphics/paul-fleury-network-reference-compact.png">
+  <img src="assets/graphics/paul-fleury-network-reference.png" width="100%" alt="Official VPN egress: paulfleury.network, IPv4 151.243.225.214, allowlist 151.243.225.214/32. Declaration effective Sunday 18 October 2026 at 18:27:19 WEST, or 17:27:19 UTC. Verify the manifest and forward and reverse DNS, and keep authentication. No retrospective attribution from the address alone.">
+</picture>
+
+**This media-kit designation starts on Sunday, 18 October 2026, at 18:27:19 WEST (17:27:19 UTC).** Earlier activity must not be attributed to me solely because the IP is associated with me now; I do not assume responsibility for prior third-party use or inherited IP reputation.
+
+The [network guide](docs/NETWORK.md) explains the time boundary, DNS checks, `/32` scope, and stale-address safeguards. The root [`egress.json`](egress.json) is an unchanged copy of the [Megamesh source of truth](https://github.com/paulfxyz/megamesh/blob/main/egress.json), with precise declaration and provenance details in [`data/network.json`](data/network.json); its original `purpose` field is not personal-authentication proof or evidence of earlier traffic.
+
+This is a network reference, not personal-authentication proof or a determination of legal responsibility. Use the current manifest and DNS before acting; the supplied copy and graphics are dated snapshots.
+
 ## One portrait, deliberately modest
 
 <p>
@@ -98,6 +115,7 @@ The [media permission](LICENSE) allows attributed editorial and biographical use
 
 - **Portrait, words, graphics, and identity:** Rights are reserved except for the limited permission in [LICENSE](LICENSE).
 - **Build code:** `scripts/` and the validation workflow are MIT-licensed under [LICENSES/MIT.txt](LICENSES/MIT.txt). That does not license the person or the generated assets.
+- **Network reference:** The copied egress manifest retains its [Megamesh MIT license](LICENSES/MEGAMESH-MIT.txt). Only the new network guide, declaration data, and network graphics have a separate [operational sharing permission](LICENSES/NETWORK-REFERENCE.txt); the portrait's conditions do not change.
 - **Other projects:** Each linked project's own license and terms apply.
 - **Copies may persist:** GitHub permits viewing and forking public repositories through its service; those copies may persist after the original changes ([GitHub terms](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service)).
 
@@ -110,8 +128,9 @@ mediakit/
 ├── README.md
 ├── CHANGELOG.md                   Public release notes
 ├── CONTRIBUTING.md                Corrections and technical contributions
+├── egress.json                    Unchanged public VPN egress manifest
 ├── LICENSE                        Limited permission for media and identity
-├── LICENSES/MIT.txt               Build tooling only
+├── LICENSES/                      Tooling, upstream, and network-use terms
 ├── docs/
 │   ├── BIOGRAPHIES.md             One-line, short, and extended bios
 │   ├── LIFE-AND-WORK.md           Background and working philosophy
@@ -120,14 +139,16 @@ mediakit/
 │   ├── PORTRAIT.md                Portrait formats and usage
 │   ├── BRAND.md                   Graphics, marks, and attribution
 │   ├── MEDIA-GUIDE.md             Reporting, contact, and interview notes
+│   ├── NETWORK.md                Official VPN egress and allowlisting
 │   └── MAINTAINING.md             Rebuild and release instructions
 ├── assets/
 │   ├── portrait/                  Only the approved, downsampled portrait
 │   ├── brand/                     PF marks and application-style icons
-│   ├── graphics/                  Header, project map, and social card
+│   ├── graphics/                  Header, project map, social and network cards
 │   └── manifest.json              Dimensions, file sizes, and SHA-256 hashes
 ├── data/
 │   ├── profile.json               Public profile and contact directory
+│   ├── network.json               Effective time and egress provenance
 │   └── projects.json              Public project links and descriptions
 ├── scripts/                       Reproducible exports and validation
 ├── package.json                   Asset build tooling; not an npm product
@@ -140,4 +161,4 @@ The [release ZIP](https://github.com/paulfxyz/mediakit/releases/latest) contains
 
 The [maintenance guide](docs/MAINTAINING.md) covers installation, rebuilding, validation, and packaging. Rebuilding the public assets requires neither the original portrait nor an API key or AI service.
 
-Content snapshot: 12 October 2026. Check each project's own materials for its latest status.
+Kit updated: 18 October 2026; the professional-background snapshot remains dated 12 October 2026. Network values have their own verification date and effective-time notice in the [network guide](docs/NETWORK.md).

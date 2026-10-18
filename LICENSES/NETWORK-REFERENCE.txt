@@ -1,0 +1,39 @@
+Paul Fleury Network Reference Permission 1.0
+Effective date: 18 October 2026
+
+Copyright (c) 2026 Paul Fleury, to the extent of rights held.
+
+This permission applies only to:
+- docs/NETWORK.md
+- data/network.json
+- assets/graphics/paul-fleury-network-reference.png and .webp
+- assets/graphics/paul-fleury-network-reference-compact.png and .webp
+
+You may copy and share these materials without charge for network-origin
+verification and network access-control administration, including within
+companies and partner organisations. Preserve the attribution, effective time,
+snapshot date, and verification limits when sharing the guide or graphics.
+
+You may extract the published hostname, IP addresses, CIDRs, dates, and
+verification information into your own access-control configuration or records.
+This does not grant access to any private system or authority to act as Paul
+Fleury. Do not represent an IP address as proof of a person's identity, or
+misrepresent the stated time period, currentness, or scope of the reference.
+
+Share the supplied graphics intact or proportionally reduced. The embedded PF
+mark is permitted only as part of those complete graphics for the purposes
+above, not as a separate logo or endorsement. No portrait, likeness, other
+media asset, or general personality-rights permission is granted here.
+
+The unchanged egress.json mirror is separately licensed under the original
+Megamesh MIT license in LICENSES/MEGAMESH-MIT.txt. The rest of the media kit
+remains subject to its own applicable licenses and permissions.
+
+These materials are provided as available, without warranties to the extent
+allowed by law. A reference may become stale or be superseded; IP addresses
+may be reassigned. You remain responsible for checking current information and
+for your own access-control decisions, authentication, and authorisation.
+
+This permission does not limit lawful criticism, independent reporting, or
+applicable statutory exceptions. It is not a guarantee of network security,
+an historical attribution finding, or a determination of legal responsibility.

@@ -111,7 +111,10 @@ for (const group of ["portrait", "brand", "graphics"]) {
       height: meta.height,
       bytes: buffer.length,
       sha256: createHash("sha256").update(buffer).digest("hex"),
-      license: "Paul Fleury Media Permission 1.0",
+      license: name.startsWith("paul-fleury-network-reference")
+        ? "Paul Fleury Network Reference Permission 1.0" : "Paul Fleury Media Permission 1.0",
+      licenseFile: name.startsWith("paul-fleury-network-reference")
+        ? "LICENSES/NETWORK-REFERENCE.txt" : "LICENSE",
       ...(group === "portrait" ? { approvedImage: "portrait-01", maximumDimension: 512 } : {}),
     });
   }

@@ -16,7 +16,7 @@ const temp = await fs.mkdtemp(path.join(os.tmpdir(), "mediakit-release-"));
 const folder = path.join(temp, name);
 await fs.mkdir(folder);
 const allowed = [
-  "README.md", "LICENSE", "LICENSES", "CHANGELOG.md", "CONTRIBUTING.md",
+  "README.md", "LICENSE", "LICENSES", "CHANGELOG.md", "CONTRIBUTING.md", "egress.json",
   "docs", "assets", "data", "scripts", ".github", ".gitignore", ".gitattributes",
   "package.json", "package-lock.json",
 ];

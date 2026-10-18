@@ -5,17 +5,31 @@ import path from "node:path";
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import sharp from "sharp";
+import { loadNetworkReference } from "./network-reference.mjs";
 
 export async function renderGraphics(root) {
   const read = (p) => fs.readFile(path.join(root, p));
   const pkg = JSON.parse(await read("package.json"));
+  const reference = await loadNetworkReference(root);
+  const escape = value => String(value).replace(/[&<>"']/g, char =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
+  const network = {
+    hostname: escape(reference.network.hostname),
+    ipv4: escape(reference.ipv4),
+    cidr: escape(reference.cidr),
+    date: escape(reference.shortDate),
+    localTime: escape(reference.localTime),
+    utcTime: escape(reference.utcTime),
+  };
   const mono = (await read("node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2")).toString("base64");
   const regular = (await read("node_modules/@fontsource/manrope/files/manrope-latin-400-normal.woff2")).toString("base64");
   const bold = (await read("node_modules/@fontsource/manrope/files/manrope-latin-700-normal.woff2")).toString("base64");
   const portrait = (await read("assets/portrait/paul-fleury-square-512.jpg")).toString("base64");
   const brandMark = (await read("assets/brand/mediakit-mark-white.svg")).toString("base64");
+  const darkMark = (await read("assets/brand/mediakit-mark-dark.svg")).toString("base64");
   const face = `<img class="face" src="data:image/jpeg;base64,${portrait}" alt="Approved portrait of Paul Fleury">`;
   const mark = `<img class="mark" src="data:image/svg+xml;base64,${brandMark}" alt="PF">`;
+  const networkMark = `<img class="mark" src="data:image/svg+xml;base64,${darkMark}" alt="PF">`;
   const common = `
     @font-face{font-family:Manrope;src:url(data:font/woff2;base64,${regular});font-weight:400}
     @font-face{font-family:Manrope;src:url(data:font/woff2;base64,${bold});font-weight:700}
@@ -121,6 +135,91 @@ export async function renderGraphics(root) {
         <div class="bottom small"><span>paulf.xyz/media</span><span>paulfleury.com <span class="accent">↗</span></span></div>
       `,
     },
+    {
+      name: "paul-fleury-network-reference", width: 1600, height: 1000,
+      css: `
+        .canvas{--paper:#f3f0e9;--ink:#191919;--muted:#5d574f;--line:#c8c1b5;--highlight:#e6764e;background:var(--paper);color:var(--ink);padding:48px 56px}
+        .top{display:flex;align-items:center;justify-content:space-between}
+        .brand{display:flex;align-items:center;gap:20px}.top .mono{font-size:22px;color:var(--muted)}
+        .network-main{margin-top:40px}
+        h1{font-size:72px;letter-spacing:-3px;line-height:1.08}
+        .intro{font-size:28px;line-height:1.4;color:var(--muted);margin-top:14px}
+        .egress-card{display:grid;grid-template-columns:1.15fr 1fr;gap:44px;background:#171717;color:#f5f2ec;padding:36px 40px;margin-top:32px}
+        .egress-card .mono{font-size:22px;color:#c9c2b7}
+        .ip{font:72px/1.2 IBM,monospace;letter-spacing:-3px;margin-top:16px;color:#f5f2ec}
+        .ip-note{font-size:25px;color:#d2ccc3;margin-top:12px}
+        .effective{border-left:3px solid var(--highlight);padding-left:32px}
+        .date{font-size:34px;font-weight:700;margin-top:14px;line-height:1.25}
+        .time{font:32px/1.4 IBM,monospace;margin-top:8px}
+        .utc{font-size:24px;color:#d2ccc3;margin-top:6px}
+        .flow{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:32px}
+        .step{position:relative;border-top:3px solid var(--line);padding-top:20px;min-height:174px}
+        .flow::before,.flow::after{content:"→";position:absolute;top:64px;font-size:28px;color:var(--muted)}
+        .flow::before{left:calc((100% - 56px)/3 + 1px)}.flow::after{left:calc((100% - 56px)*2/3 + 29px)}
+        .step .mono{font-size:22px;color:var(--muted)}
+        .step h2{font-size:29px;line-height:1.25;margin-top:12px;letter-spacing:-.5px}
+        .step p{font-size:26px;line-height:1.4;color:var(--muted);margin-top:12px}
+        .bottom{position:absolute;bottom:36px;left:56px;right:56px;border-top:1px solid var(--line);padding-top:22px}
+        .boundary{font-size:26px;line-height:1.35;color:var(--ink)}
+        .source-line{display:flex;justify-content:space-between;margin-top:16px;font:22px IBM,monospace;color:var(--muted)}
+      `,
+      body: `
+        <div class="top"><div class="brand">${networkMark}<span class="mono">Official network reference</span></div><span class="mono">Paul Fleury / personal VPN</span></div>
+        <div class="network-main">
+          <h1>${network.hostname}</h1>
+          <p class="intro">A public egress reference for companies, partners, and friends.</p>
+          <div class="egress-card">
+            <div><div class="mono">Published IPv4</div><div class="ip">${network.ipv4}</div><p class="ip-note">One host. Scope an allowlist to /32.</p></div>
+            <div class="effective"><div class="mono">Declaration effective from</div><div class="date">${network.date}</div><div class="time">${network.localTime}</div><div class="utc">${network.utcTime}</div></div>
+          </div>
+          <div class="flow">
+            <div class="step"><div class="mono">01 / Verify</div><h2>DNS + egress.json</h2><p>Forward and reverse DNS<br>must match the manifest.</p></div>
+            <div class="step"><div class="mono">02 / Scope</div><h2>${network.cidr}</h2><p>Allow only the intended<br>service. Review changes.</p></div>
+            <div class="step"><div class="mono">03 / Authenticate</div><h2>A network signal</h2><p>An IP is not a person.<br>Keep login and permissions.</p></div>
+          </div>
+        </div>
+        <div class="bottom"><p class="boundary">Earlier activity is not attributed to Paul from this address alone.</p><div class="source-line"><span>paulf.xyz/media · egress.json</span><span>Dated snapshot / ${network.date}</span></div></div>
+      `,
+    },
+    {
+      name: "paul-fleury-network-reference-compact", width: 800, height: 1260,
+      css: `
+        .canvas{--paper:#f3f0e9;--ink:#191919;--muted:#5d574f;--line:#c8c1b5;--highlight:#e6764e;background:var(--paper);color:var(--ink);padding:40px 44px}
+        .top{display:flex;align-items:center;gap:18px}.top .mono{font-size:32px;letter-spacing:.7px}
+        .network-main{margin-top:28px}
+        h1{font-size:52px;letter-spacing:-2px;line-height:1.15}
+        .intro{font-size:32px;line-height:1.35;color:var(--muted);margin-top:12px}
+        .egress-card{background:#171717;color:#f5f2ec;padding:24px 28px;margin-top:28px}
+        .egress-card .mono{font-size:32px;color:#c9c2b7}
+        .ip{font:58px/1.2 IBM,monospace;letter-spacing:-2px;margin-top:12px}
+        .effective{border-left:4px solid var(--highlight);padding-left:24px;margin-top:24px}
+        .date{font-size:34px;font-weight:700;line-height:1.3}
+        .time{font:36px/1.4 IBM,monospace;margin-top:4px}
+        .utc{font-size:32px;color:var(--muted);margin-top:2px}
+        .flow{display:flex;flex-direction:column;gap:20px;margin-top:28px}
+        .step{display:grid;grid-template-columns:44px 1fr;gap:18px;border-top:1px solid var(--line);padding-top:18px}
+        .number{font:32px/1.5 IBM,monospace;color:var(--muted)}
+        .step h2{font-size:36px;line-height:1.25;letter-spacing:-.4px}
+        .step p{font-size:34px;line-height:1.3;color:var(--muted);margin-top:8px}
+        .bottom{position:absolute;bottom:32px;left:44px;right:44px;border-top:1px solid var(--line);padding-top:20px}
+        .boundary{font-size:32px;line-height:1.3}
+        .source-line{font:32px/1.35 IBM,monospace;color:var(--muted);margin-top:12px}
+      `,
+      body: `
+        <div class="top">${networkMark}<span class="mono">Official network reference</span></div>
+        <div class="network-main">
+          <h1>${network.hostname}</h1><p class="intro">Paul Fleury · Personal VPN egress</p>
+          <div class="egress-card"><div class="mono">Published IPv4</div><div class="ip">${network.ipv4}</div></div>
+          <div class="effective"><div class="date">Effective from ${network.date}</div><div class="time">${network.localTime}</div><div class="utc">${network.utcTime}</div></div>
+          <div class="flow">
+            <div class="step"><span class="number">01</span><div><h2>Check DNS + egress.json</h2><p>Forward + reverse must agree.</p></div></div>
+            <div class="step"><span class="number">02</span><div><h2>Allowlist only this host</h2><p>${network.cidr}</p></div></div>
+            <div class="step"><span class="number">03</span><div><h2>Keep login + permissions</h2><p>IP is a network signal.</p></div></div>
+          </div>
+        </div>
+        <div class="bottom"><p class="boundary">Earlier activity is not attributed<br>to Paul from this address alone.</p><div class="source-line">paulf.xyz/media · egress.json</div></div>
+      `,
+    },
   ];
   const options = { headless: true, channel: "chromium" };
   if (process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE) {
@@ -138,18 +237,18 @@ export async function renderGraphics(root) {
       const layoutIssues = await page.evaluate(() => {
         const issues = [];
         const canvas = document.querySelector(".canvas").getBoundingClientRect();
-        for (const el of document.querySelectorAll(".top,.middle,.main,.lead-grid,.services,.tools-header,.tools,.bottom")) {
+        for (const el of document.querySelectorAll(".top,.middle,.main,.lead-grid,.services,.tools-header,.tools,.network-main,.egress-card,.flow,.effective,.bottom")) {
           const box = el.getBoundingClientRect();
           if (box.left < 0 || box.top < 0 || box.right > canvas.right + 1 || box.bottom > canvas.bottom + 1)
             issues.push(`Out of canvas: ${el.className}`);
         }
-        for (const el of document.querySelectorAll(".tool,.lead"))
+        for (const el of document.querySelectorAll(".tool,.lead,.step"))
           if (el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1)
             issues.push(`Overflowing card: ${el.innerText}`);
         for (const img of document.querySelectorAll(".face"))
           if (img.width > img.naturalWidth || img.height > img.naturalHeight)
             issues.push("Portrait enlarged beyond source dimensions");
-        const content = document.querySelector(".middle,.main,.tools");
+        const content = document.querySelector(".middle,.main,.tools,.network-main");
         if (content && content.getBoundingClientRect().bottom + 16 > document.querySelector(".bottom").getBoundingClientRect().top)
           issues.push("Content overlaps footer");
         return issues;

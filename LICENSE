@@ -17,6 +17,12 @@ Materials embedded in, read by, or produced by those scripts, including the
 personal copy and PF mark, even when the output is generated automatically.
 Third-party dependencies retain their own licenses.
 
+Network-reference exception added 18 October 2026: the unchanged egress.json
+mirror is separately covered by LICENSES/MEGAMESH-MIT.txt. docs/NETWORK.md,
+data/network.json, and the four paul-fleury-network-reference graphic exports
+are separately covered by LICENSES/NETWORK-REFERENCE.txt. Those narrow
+network-use permissions do not extend to portraits, other media, or identity.
+
 2. LIMITED MEDIA PERMISSION
 
 Subject to these terms, Paul Fleury grants a worldwide, royalty-free,

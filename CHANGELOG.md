@@ -2,6 +2,15 @@
 
 Versions track the media kit, not the status of the projects described in it. Each entry summarises changes to the public package.
 
+## 1.1.0 · 2026-10-18
+
+- Added an official VPN egress section for `paulfleury.network`, with current-address verification and narrowly scoped allowlisting guidance.
+- Copied Megamesh's `egress.json` unchanged into the repository root, retaining its upstream source of truth and MIT license.
+- Recorded the precise media-kit declaration start: 18 October 2026 at 18:27:19 WEST, equivalent to 17:27:19 UTC, with a prospective attribution notice concerning earlier third-party use.
+- Added wide and compact network-reference graphics in PNG and WebP, plus machine-readable declaration and provenance data.
+- Added offline checks for the mirror's content hash, effective-time consistency, exact-host CIDRs, and source-freshness deadline.
+- Added a narrow operational sharing permission for the new network-reference materials; the portrait, personal statement, and other personal-media restrictions are unchanged.
+
 ## 1.0.2 · 2026-10-12
 
 - Reorganised the README around professional identity and selected work, with the personal statement available separately in its approved form.

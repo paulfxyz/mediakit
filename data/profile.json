@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.1",
-  "kitVersion": "1.0.2",
+  "kitVersion": "1.1.0",
   "asOf": "2026-10-12",
   "publicationStatus": "public",
   "name": "Paul Fleury",
@@ -26,7 +26,9 @@
     "weekathon": "https://ph.paulfleury.com",
     "mediakit": "https://github.com/paulfxyz/mediakit",
     "mediaShortLink": "https://paulf.xyz/media",
-    "technicalIssues": "https://github.com/paulfxyz/mediakit/issues"
+    "technicalIssues": "https://github.com/paulfxyz/mediakit/issues",
+    "networkReference": "https://github.com/paulfxyz/mediakit/blob/main/docs/NETWORK.md",
+    "egressManifest": "https://github.com/paulfxyz/mediakit/blob/main/egress.json"
   },
   "contact": {
     "method": "Official website contact directory",

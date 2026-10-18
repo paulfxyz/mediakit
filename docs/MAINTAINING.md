@@ -11,6 +11,8 @@ npm test
 
 The checks verify local links, asset hashes and dimensions, image metadata, the complete portrait format matrix, and the absence of common private-file types and forbidden source-image names. They also verify version consistency, contact-directory links across the README and media guide, the npm publication block, and the absence of health fields in the machine-readable professional profile.
 
+Network checks verify the exact mirror content hash, the recorded Git blob, single-host CIDRs, local-to-UTC effective-time conversion, and the upstream freshness deadline. These are offline consistency checks, not a fresh DNS lookup, continuous monitoring, or identity authentication.
+
 Automated checks reduce accidental leakage; they do not replace review of everything being committed. Always inspect `git diff --cached` and the release archive before publishing.
 
 ## Updating the writing
@@ -39,6 +41,20 @@ The public 512 × 512 PNG is the rebuild source. Rebuilding does not require the
 
 If Chromium is already installed in a controlled environment, `PLAYWRIGHT_CHROMIUM_EXECUTABLE` may point to that executable. Otherwise, use the browser installed by Playwright.
 
+## Update the egress reference
+
+The root [`egress.json`](../egress.json) is an unchanged mirror of the [Megamesh source of truth](https://github.com/paulfxyz/megamesh/blob/main/egress.json). Keep attribution and local effective-time information in [`data/network.json`](../data/network.json), not by editing fields inside the copied source file.
+
+- **Read the source first:** Identify the latest commit affecting `egress.json`, inspect the public file, and copy its exact bytes from that pinned revision. Preserve the upstream MIT notice in `LICENSES/MEGAMESH-MIT.txt`.
+- **Review the addresses:** Recheck A, AAAA, and PTR records, and compare them with the source manifest. A mismatch is a reason to stop and ask, not to silently substitute a guessed address.
+- **Keep provenance accurate:** Update the pinned permalink, commit, Git blob hash, SHA-256, source-file change time, copy time, and actual DNS-check date. Copying a file does not renew the upstream 12-month freshness window.
+- **Keep time boundaries explicit:** The effective declaration time is distinct from first deployment, first use, source-file publication, or the latest DNS check. A new address needs a new, owner-approved association period; do not carry the old IP's start time onto a reassigned or replacement address.
+- **Keep scope narrow:** Derive IPv4 `/32` rules only from the reviewed address. An IPv6 addition or a change to the number of public addresses intentionally requires a review of the guide, graphics, and validation.
+- **Update the whole reference:** Synchronise the README, network guide, provenance data, and graphics. Preserve earlier versions as dated history rather than presenting a historical IP as currently authorised.
+- **Leave access decisions outside the kit:** Updating these files does not authorise changing a partner's firewall, disabling authentication, changing DNS, or reconfiguring the VPN.
+
+The mirror is not automatically synchronised, and this repository does not schedule DNS or identity monitoring. Use the [network guide](NETWORK.md) for the published verification and withdrawal conditions.
+
 ## Replace the approved portrait
 
 Only do this after Paul's explicit approval of the exact new image and the intended publication. Keep its original outside the repository and outside any public hosting directory.
@@ -60,13 +76,16 @@ Review the canonical square, circle, and 4:5 crop visually before a release. Do 
 - **Version:** Keep `package.json`, `data/profile.json`, the lockfile, and `CHANGELOG.md` in sync. Rebuild the artwork labels; the README's release badge reads the latest GitHub release.
 - **Assets:** Run `npm run build`, `npm test`, and `npm run pack`. The graphics build checks card overflow, footer clearance, and portrait sizing; still inspect the artwork at its intended display size.
 - **Package:** Inspect the ZIP listing; it must contain public files only. Publish the ZIP and its SHA-256 checksum together.
+- **Network reference:** Confirm the root `egress.json` is included unchanged, its upstream version is still current, and the separate declaration and licensed graphics are present.
 - **Website:** Keep the desktop menu, mobile drawer, and Connect entry pointed at the approved short link, `https://paulf.xyz/media`. The Connect label is `Mediakit`; the navigation can retain its existing visual treatment.
 - **Owner metadata:** Preserve Paul's manual edits to the repository title, About description, homepage, and topics unless he requests a change. If About includes a kit version, synchronise that version with the release while retaining the rest of his wording.
 - **Publication:** Push the approved release, check CI, and verify the public image and document links.
 
 ## Scope of the license
 
-Original JavaScript in `scripts/` and the workflow in `.github/workflows/` are MIT-licensed. The assets and biographical copy remain under the root `LICENSE`, even though software generated some of their formats.
+Original JavaScript in `scripts/` and the workflow in `.github/workflows/` are MIT-licensed. The portrait, core media assets, and biographical copy remain under the root `LICENSE`, even though software generated some of their formats.
+
+The copied egress manifest retains its [original MIT license](../LICENSES/MEGAMESH-MIT.txt), while only the new network guide, declaration data, and network graphics have [operational sharing permission](../LICENSES/NETWORK-REFERENCE.txt). These exceptions do not widen portrait or general identity rights.
 
 The project is not published to npm. `private: true` is intentional; `npm run pack` creates a media ZIP, not an npm package release.
 
