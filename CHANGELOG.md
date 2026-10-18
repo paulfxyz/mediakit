@@ -2,6 +2,14 @@
 
 Versions track the media kit, not the status of the projects described in it. Each entry summarises changes to the public package.
 
+## 1.1.1 · 2026-10-18
+
+- Refreshed the unchanged egress mirror to [Megamesh revision `c41b445`](https://github.com/paulfxyz/megamesh/blob/c41b445077e573d161a2f21eb93dcaf77d98c47c/egress.json), retaining its original MIT notice and all upstream fields.
+- Preserved the owner's confirmed media-kit declaration time: **18 October 2026 at 18:27:19 WEST (17:27:19 UTC)**.
+- Explicitly disclosed that the mirrored upstream `since` value is different, rather than silently adopting it or rewriting the copied source.
+- Updated the guide, graphics, provenance, source-freshness deadline, and offline discrepancy checks. The compact graphic now has room for the timestamp note.
+- Kept the portrait exports, personal statement, biographies, project selection, and media-permission terms unchanged.
+
 ## 1.1.0 · 2026-10-18
 
 - Added an official VPN egress section for `paulfleury.network`, with current-address verification and narrowly scoped allowlisting guidance.

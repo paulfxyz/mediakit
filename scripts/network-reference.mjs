@@ -10,6 +10,7 @@ export async function loadNetworkReference(root) {
   const bytes = await fs.readFile(path.join(root, "egress.json"));
   const egress = JSON.parse(bytes);
   const network = JSON.parse(await fs.readFile(path.join(root, "data/network.json"), "utf8"));
+  assert.equal(network.schemaVersion, "1.1");
   assert.equal(network.manifestFile, "egress.json");
   assert.equal(network.upstream.copyIsVerbatim, true);
   assert.equal(network.upstream.sourceOfTruth, egress.source_of_truth);
@@ -36,6 +37,7 @@ export async function loadNetworkReference(root) {
   assert.equal(network.allowlisting.reviewChangesBeforeApplying, true);
   assert.equal(network.allowlisting.dropOnPtrMismatch, true);
   assert.equal(network.declaration.isPersonalAuthentication, false);
+  assert.equal(network.declaration.ownerConfirmed, true);
   assert.equal(network.allowlisting.upstreamStaleAfterMonths, 12);
   const staleAt = new Date(network.upstream.fileLastChangedAt);
   assert(!Number.isNaN(staleAt.getTime()), "Invalid upstream file timestamp.");
@@ -46,7 +48,17 @@ export async function loadNetworkReference(root) {
   assert(!Number.isNaN(effective.getTime()), "Invalid declaration timestamp.");
   assert.equal(effective.toISOString(), new Date(network.declaration.effectiveAtLocal).toISOString());
   assert.equal(network.declaration.timezone, "Europe/Lisbon");
-  assert.equal(network.declaration.effectiveAtLocal.slice(0, 10), egress.since);
+  assert.equal(network.upstream.since, egress.since);
+  assert.match(egress.since, /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|[+-]\d{2}:\d{2})$/,
+    "Review source-date semantics if the upstream since format changes.");
+  const upstreamEffective = new Date(egress.since);
+  assert(!Number.isNaN(upstreamEffective.getTime()), "Invalid upstream since timestamp.");
+  assert.equal(network.upstream.matchesDeclarationTime, upstreamEffective.getTime() === effective.getTime(),
+    "The upstream timestamp comparison must not conceal a discrepancy.");
+  if (!network.upstream.matchesDeclarationTime) {
+    assert(network.upstream.timestampNotice.includes("declaration.effectiveAt"),
+      "A timestamp discrepancy must identify the governing media-kit declaration.");
+  }
   const localParts = Object.fromEntries(new Intl.DateTimeFormat("en-GB", {
     timeZone: network.declaration.timezone, year: "numeric", month: "2-digit", day: "2-digit",
     hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23",
@@ -57,10 +69,21 @@ export async function loadNetworkReference(root) {
     timeZone: network.declaration.timezone, day: "2-digit", month: "short", year: "numeric",
   }).format(effective).toUpperCase();
   const zone = network.declaration.effectiveAtLocal.endsWith("+01:00") ? "WEST" : "WET";
+  const upstreamClock = new Intl.DateTimeFormat("en-GB", {
+    timeZone: network.declaration.timezone, hour: "2-digit", minute: "2-digit",
+    second: "2-digit", hourCycle: "h23",
+  }).format(upstreamEffective).replace(/:00$/, "");
+  const upstreamOffset = new Intl.DateTimeFormat("en-GB", {
+    timeZone: network.declaration.timezone, timeZoneName: "longOffset",
+  }).formatToParts(upstreamEffective).find(p => p.type === "timeZoneName").value;
+  assert(["GMT", "GMT+01:00"].includes(upstreamOffset));
+  const upstreamZone = upstreamOffset === "GMT+01:00" ? "WEST" : "WET";
   return {
     egress, network, shortDate,
     localTime: `${wallTime.slice(11)} ${zone}`,
     utcTime: `${effective.toISOString().slice(11, 19)} UTC`,
+    upstreamLocalTime: `${upstreamClock} ${upstreamZone}`,
+    upstreamUtcTime: `${upstreamEffective.toISOString().slice(11, 19).replace(/:00$/, "")} UTC`,
     ipv4: egress.ipv4[0],
     cidr: network.allowlisting.ipv4Cidrs[0],
   };

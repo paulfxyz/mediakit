@@ -80,12 +80,14 @@ For the context behind how I manage my public presence, read [A note on privacy 
 
 <picture>
   <source media="(max-width: 640px)" srcset="assets/graphics/paul-fleury-network-reference-compact.png">
-  <img src="assets/graphics/paul-fleury-network-reference.png" width="100%" alt="Official VPN egress: paulfleury.network, IPv4 151.243.225.214, allowlist 151.243.225.214/32. Declaration effective Sunday 18 October 2026 at 18:27:19 WEST, or 17:27:19 UTC. Verify the manifest and forward and reverse DNS, and keep authentication. No retrospective attribution from the address alone.">
+  <img src="assets/graphics/paul-fleury-network-reference.png" width="100%" alt="Official VPN egress: paulfleury.network, IPv4 151.243.225.214, allowlist 151.243.225.214/32. Media-kit declaration effective Sunday 18 October 2026 at 18:27:19 WEST, or 17:27:19 UTC. The mirrored upstream timestamp differs; see the network guide. Verify forward and reverse DNS and keep authentication. No retrospective attribution from the address alone.">
 </picture>
 
 **This media-kit designation starts on Sunday, 18 October 2026, at 18:27:19 WEST (17:27:19 UTC).** Earlier activity must not be attributed to me solely because the IP is associated with me now; I do not assume responsibility for prior third-party use or inherited IP reputation.
 
 The [network guide](docs/NETWORK.md) explains the time boundary, DNS checks, `/32` scope, and stale-address safeguards. The root [`egress.json`](egress.json) is an unchanged copy of the [Megamesh source of truth](https://github.com/paulfxyz/megamesh/blob/main/egress.json), with precise declaration and provenance details in [`data/network.json`](data/network.json); its original `purpose` field is not personal-authentication proof or evidence of earlier traffic.
+
+**Timestamp discrepancy:** The preserved [upstream revision](https://github.com/paulfxyz/megamesh/blob/c41b445077e573d161a2f21eb93dcaf77d98c47c/egress.json) says **17:00 WEST (16:00 UTC)** on the same date, not the start time of this media-kit notice. I confirm the **18:27:19 WEST** time above for this declaration; the copied source is left untouched, and [`data/network.json`](data/network.json) records the difference explicitly.
 
 This is a network reference, not personal-authentication proof or a determination of legal responsibility. Use the current manifest and DNS before acting; the supplied copy and graphics are dated snapshots.
 

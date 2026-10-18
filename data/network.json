@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.0",
+  "schemaVersion": "1.1",
   "owner": "Paul Fleury",
   "hostname": "paulfleury.network",
   "manifestFile": "egress.json",
@@ -9,34 +9,42 @@
     "effectiveAt": "2026-10-18T17:27:19Z",
     "effectiveAtLocal": "2026-10-18T18:27:19+01:00",
     "timezone": "Europe/Lisbon",
+    "ownerConfirmed": true,
     "scope": "This media-kit designation and its attribution notice, not a claim about the earliest deployment, allocation, or use of the IP.",
     "priorUseNotice": "Activity before this effective time must not be attributed to Paul Fleury solely because the address is associated with him now. Paul does not assume responsibility for prior third-party use, previous allocations, or inherited IP reputation.",
     "isPersonalAuthentication": false
   },
   "allowlisting": {
-    "ipv4Cidrs": ["151.243.225.214/32"],
+    "ipv4Cidrs": [
+      "151.243.225.214/32"
+    ],
     "ipv6Cidrs": [],
     "authenticationRequired": true,
     "reviewChangesBeforeApplying": true,
     "dropOnPtrMismatch": true,
     "upstreamStaleAfterMonths": 12,
-    "upstreamStaleAt": "2027-10-18T08:42:12Z"
+    "upstreamStaleAt": "2027-10-18T17:52:33Z"
   },
   "upstream": {
     "sourceOfTruth": "https://github.com/paulfxyz/megamesh/blob/main/egress.json",
-    "permalink": "https://github.com/paulfxyz/megamesh/blob/81b328cd43598c1554d52a47b88a0369d636cd5d/egress.json",
-    "revision": "81b328cd43598c1554d52a47b88a0369d636cd5d",
-    "gitBlobSha": "37d321b79629acac5dee3b38f107156e3360c6d2",
-    "sha256": "3f294719a12a77919199c19c09a03497b2514f8d25aec2966daea3e3e29ff859",
-    "fileLastChangedAt": "2026-10-18T08:42:12Z",
-    "copiedAt": "2026-10-18T17:34:43.831Z",
+    "permalink": "https://github.com/paulfxyz/megamesh/blob/c41b445077e573d161a2f21eb93dcaf77d98c47c/egress.json",
+    "revision": "c41b445077e573d161a2f21eb93dcaf77d98c47c",
+    "gitBlobSha": "ebd9ad6ebf4dd0eec77b03e43639e846cd4ff7f5",
+    "sha256": "06b5a8b0d572793e99023d9e30cb55b068a791179f0d0215f9ccc64130ae1c7f",
+    "fileLastChangedAt": "2026-10-18T17:52:33Z",
+    "copiedAt": "2026-10-18T18:11:29.720Z",
     "copyIsVerbatim": true,
+    "since": "2026-10-18T17:00:00+01:00",
+    "matchesDeclarationTime": false,
+    "timestampNotice": "The unchanged upstream since value differs from the owner's confirmed media-kit declaration. For this kit's notice, declaration.effectiveAt governs; the upstream timestamp does not replace it.",
     "license": "LICENSES/MEGAMESH-MIT.txt",
-    "licensePermalink": "https://github.com/paulfxyz/megamesh/blob/81b328cd43598c1554d52a47b88a0369d636cd5d/LICENSE"
+    "licensePermalink": "https://github.com/paulfxyz/megamesh/blob/c41b445077e573d161a2f21eb93dcaf77d98c47c/LICENSE"
   },
   "verification": {
     "checkedOn": "2026-10-18",
-    "forwardIpv4": ["151.243.225.214"],
+    "forwardIpv4": [
+      "151.243.225.214"
+    ],
     "reverseHostname": "paulfleury.network",
     "publishedIpv6": [],
     "sources": {

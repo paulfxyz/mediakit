@@ -4,7 +4,7 @@
 
 <picture>
   <source media="(max-width: 640px)" srcset="../assets/graphics/paul-fleury-network-reference-compact.png">
-  <img src="../assets/graphics/paul-fleury-network-reference.png" width="100%" alt="Paul Fleury's official VPN egress reference. Hostname paulfleury.network, IPv4 151.243.225.214, single-host allowlist 151.243.225.214/32. This media-kit declaration takes effect on Sunday 18 October 2026 at 18:27:19 WEST, or 17:27:19 UTC. Check the manifest and forward and reverse DNS, scope access narrowly, and keep authentication. No retrospective attribution from the address alone.">
+  <img src="../assets/graphics/paul-fleury-network-reference.png" width="100%" alt="Paul Fleury's official VPN egress reference. Hostname paulfleury.network, IPv4 151.243.225.214, single-host allowlist 151.243.225.214/32. This media-kit declaration takes effect on Sunday 18 October 2026 at 18:27:19 WEST, or 17:27:19 UTC. The mirrored upstream timestamp differs, as explained below. Check forward and reverse DNS, scope access narrowly, and keep authentication. No retrospective attribution from the address alone.">
 </picture>
 
 ## Public reference
@@ -30,7 +30,9 @@ Activity before that effective time must not be attributed to me solely because 
 
 This is a prospective attribution notice, not a determination of legal responsibility or evidence of who generated an individual request. It does not assert that the server was first deployed, the address first allocated, or the VPN first used at the declaration time.
 
-The unchanged upstream manifest has a date-only `since` value of `2026-10-18`; its [source revision](https://github.com/paulfxyz/megamesh/commit/81b328cd43598c1554d52a47b88a0369d636cd5d) predates this more precise media-kit notice. The effective time belongs to this declaration, while the separate DNS-check date and source-change timestamp describe the evidence snapshot.
+**Timestamp discrepancy:** The unchanged [upstream revision](https://github.com/paulfxyz/megamesh/blob/c41b445077e573d161a2f21eb93dcaf77d98c47c/egress.json) records `since: "2026-10-18T17:00:00+01:00"`, or **17:00 WEST (16:00 UTC)**. I confirm **18:27:19 WEST (17:27:19 UTC)** as the governing start time of this media-kit declaration; the upstream value is preserved as source data and does not replace that choice.
+
+For this notice's effective time, use `declaration.effectiveAt` in [`data/network.json`](../data/network.json), which records the discrepancy rather than silently reconciling the two values. The copied manifest remains the upstream network-address reference; the DNS-check date, source-change time, and declaration time have different meanings.
 
 ## Allowlisting without over-trusting an IP
 
@@ -43,7 +45,7 @@ Use this as a convenient network-origin reference for a specific, authorised ser
 - **Review changes and expiry:** Stop using the entry if it is withdrawn, the address changes, the PTR no longer matches, or the upstream manifest has not changed for 12 months, as required by its [policy](https://github.com/paulfxyz/megamesh/blob/main/egress.json). A copied file or newly rebuilt graphic does not reset the upstream freshness clock.
 - **Use contact for discrepancies:** If the manifest, DNS, or this copy disagree, verify the change through an [official contact route](MEDIA-GUIDE.md#official-contact-and-profiles) before granting or extending access. Do not silently trust a newly resolved or reassigned address.
 
-The original `purpose` field describes the intended ownership of the VPN egress and is preserved verbatim in the mirror. Read it with the original authentication policy and the limits above, not as personal-authentication proof.
+The original `purpose`, `rationale`, and `since_note` fields are preserved verbatim as [upstream statements](https://github.com/paulfxyz/megamesh/blob/c41b445077e573d161a2f21eb93dcaf77d98c47c/egress.json). Copying them is not independent verification of traffic or earlier leasing history, and a different source IP does not, by itself, rule out my activity through another connection.
 
 The manifest's `ports_open_to_public` field describes the VPN server's advertised ports ([upstream manifest](https://github.com/paulfxyz/megamesh/blob/main/egress.json)). It is not a request to open those ports on a company's or partner's systems.
 
@@ -61,14 +63,14 @@ For the 18 October 2026 snapshot, the forward IPv4 and reverse hostname agree, a
 
 ## Files, provenance, and reuse
 
-The [copied manifest](../egress.json) is byte-for-byte identical to the [pinned Megamesh file](https://github.com/paulfxyz/megamesh/blob/81b328cd43598c1554d52a47b88a0369d636cd5d/egress.json), under its original [MIT license](https://github.com/paulfxyz/megamesh/blob/81b328cd43598c1554d52a47b88a0369d636cd5d/LICENSE). Its `source_of_truth`, `since`, `purpose`, verification commands, and policy have not been rewritten.
+The [copied manifest](../egress.json) is byte-for-byte identical to the [pinned Megamesh file](https://github.com/paulfxyz/megamesh/blob/c41b445077e573d161a2f21eb93dcaf77d98c47c/egress.json), under its original [MIT license](https://github.com/paulfxyz/megamesh/blob/c41b445077e573d161a2f21eb93dcaf77d98c47c/LICENSE). All upstream fields, including `source_of_truth`, `since`, `since_note`, `purpose`, `rationale`, verification commands, and policy, have been preserved.
 
 - **Machine-readable mirror:** [`egress.json`](../egress.json), also available as [raw JSON](https://raw.githubusercontent.com/paulfxyz/mediakit/main/egress.json). Use it with the [effective-time and attribution notice](#effective-time-and-earlier-activity) and [authentication limits](#allowlisting-without-over-trusting-an-ip); its unchanged `purpose` field is not proof of personal identity or earlier traffic.
-- **Declaration and provenance:** [`data/network.json`](../data/network.json), with the exact effective time, pinned revision, content hash, DNS-check date, and freshness deadline.
+- **Declaration and provenance:** [`data/network.json`](../data/network.json), with the owner-confirmed effective time, the explicit upstream timestamp difference, pinned revision, content hash, DNS-check date, and freshness deadline.
 - **Wide graphic:** [PNG](../assets/graphics/paul-fleury-network-reference.png) and [WebP](../assets/graphics/paul-fleury-network-reference.webp).
 - **Compact graphic:** [PNG](../assets/graphics/paul-fleury-network-reference-compact.png) and [WebP](../assets/graphics/paul-fleury-network-reference-compact.webp), designed for narrower layouts.
 - **Network-reference permission:** [Operational sharing terms](../LICENSES/NETWORK-REFERENCE.txt) for this guide, declaration data, and network graphics. Portraits and other media remain under the separate [media permission](../LICENSE).
 
-The source file was last changed at `2026-10-18T08:42:12Z` in [revision `81b328c`](https://github.com/paulfxyz/megamesh/commit/81b328cd43598c1554d52a47b88a0369d636cd5d). Under its 12-month policy, this snapshot must not be treated as current at or after `2027-10-18T08:42:12Z` without a refreshed upstream declaration, even if DNS still resolves.
+The source file was last changed at `2026-10-18T17:52:33Z` in [revision `c41b445`](https://github.com/paulfxyz/megamesh/commit/c41b445077e573d161a2f21eb93dcaf77d98c47c). Under its 12-month policy, this snapshot must not be treated as current at or after `2027-10-18T17:52:33Z` without a refreshed upstream declaration, even if DNS still resolves ([published policy](https://github.com/paulfxyz/megamesh/blob/c41b445077e573d161a2f21eb93dcaf77d98c47c/egress.json)).
 
 IP addresses can be reassigned, as the upstream policy explicitly notes ([egress policy](https://github.com/paulfxyz/megamesh/blob/main/egress.json)). Keep a record of the version and effective period you relied on; the kit does not provide historical identity attribution or a continuous network attestation.

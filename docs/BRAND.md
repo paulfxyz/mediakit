@@ -16,7 +16,7 @@ The portrait is the human anchor, while the typography and marks provide structu
 | Project map | 1600 × 1120 | [PNG](../assets/graphics/paul-fleury-project-map.png) · [WebP](../assets/graphics/paul-fleury-project-map.webp) |
 | Social / editorial card | 1200 × 630 | [PNG](../assets/graphics/paul-fleury-social-card.png) · [WebP](../assets/graphics/paul-fleury-social-card.webp) |
 | Network reference, wide | 1600 × 1000 | [PNG](../assets/graphics/paul-fleury-network-reference.png) · [WebP](../assets/graphics/paul-fleury-network-reference.webp) |
-| Network reference, compact | 800 × 1260 | [PNG](../assets/graphics/paul-fleury-network-reference-compact.png) · [WebP](../assets/graphics/paul-fleury-network-reference-compact.webp) |
+| Network reference, compact | 800 × 1360 | [PNG](../assets/graphics/paul-fleury-network-reference-compact.png) · [WebP](../assets/graphics/paul-fleury-network-reference-compact.webp) |
 
 The large dimensions of a layout do not mean a high-resolution portrait is included. Where a portrait appears, it uses the same approved 512-pixel-or-smaller source at or below its native size; the network graphics contain no portrait.
 

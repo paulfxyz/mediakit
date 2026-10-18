@@ -44,6 +44,11 @@ for (const doc of ["README.md", "docs/NETWORK.md"]) {
     networkReference.network.hostname, networkReference.ipv4, networkReference.cidr,
     networkReference.localTime, networkReference.utcTime,
   ]) assert(text.includes(value), `${doc} omits the current network reference: ${value}`);
+  if (!networkReference.network.upstream.matchesDeclarationTime) {
+    assert(text.includes("**Timestamp discrepancy:**"), `${doc} must disclose the upstream timestamp difference.`);
+    for (const value of [networkReference.upstreamLocalTime, networkReference.upstreamUtcTime])
+      assert(text.includes(value), `${doc} omits the preserved upstream time: ${value}`);
+  }
 }
 assert((await read("LICENSES/MEGAMESH-MIT.txt")).startsWith("MIT License"));
 assert((await read("LICENSES/NETWORK-REFERENCE.txt")).includes("network access-control administration"));

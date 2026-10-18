@@ -20,6 +20,7 @@ export async function renderGraphics(root) {
     date: escape(reference.shortDate),
     localTime: escape(reference.localTime),
     utcTime: escape(reference.utcTime),
+    timestampDifference: !reference.network.upstream.matchesDeclarationTime,
   };
   const mono = (await read("node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2")).toString("base64");
   const regular = (await read("node_modules/@fontsource/manrope/files/manrope-latin-400-normal.woff2")).toString("base64");
@@ -161,6 +162,7 @@ export async function renderGraphics(root) {
         .step p{font-size:26px;line-height:1.4;color:var(--muted);margin-top:12px}
         .bottom{position:absolute;bottom:36px;left:56px;right:56px;border-top:1px solid var(--line);padding-top:22px}
         .boundary{font-size:26px;line-height:1.35;color:var(--ink)}
+        .timestamp-note{font-size:22px;line-height:1.35;color:var(--muted);margin-top:12px}
         .source-line{display:flex;justify-content:space-between;margin-top:16px;font:22px IBM,monospace;color:var(--muted)}
       `,
       body: `
@@ -170,7 +172,7 @@ export async function renderGraphics(root) {
           <p class="intro">A public egress reference for companies, partners, and friends.</p>
           <div class="egress-card">
             <div><div class="mono">Published IPv4</div><div class="ip">${network.ipv4}</div><p class="ip-note">One host. Scope an allowlist to /32.</p></div>
-            <div class="effective"><div class="mono">Declaration effective from</div><div class="date">${network.date}</div><div class="time">${network.localTime}</div><div class="utc">${network.utcTime}</div></div>
+            <div class="effective"><div class="mono">Media-kit declaration from</div><div class="date">${network.date}</div><div class="time">${network.localTime}</div><div class="utc">${network.utcTime}</div></div>
           </div>
           <div class="flow">
             <div class="step"><div class="mono">01 / Verify</div><h2>DNS + egress.json</h2><p>Forward and reverse DNS<br>must match the manifest.</p></div>
@@ -178,11 +180,11 @@ export async function renderGraphics(root) {
             <div class="step"><div class="mono">03 / Authenticate</div><h2>A network signal</h2><p>An IP is not a person.<br>Keep login and permissions.</p></div>
           </div>
         </div>
-        <div class="bottom"><p class="boundary">Earlier activity is not attributed to Paul from this address alone.</p><div class="source-line"><span>paulf.xyz/media · egress.json</span><span>Dated snapshot / ${network.date}</span></div></div>
+        <div class="bottom"><p class="boundary">Earlier activity is not attributed to Paul from this address alone.</p>${network.timestampDifference ? '<p class="timestamp-note">The mirrored upstream time differs. This kit keeps the confirmed time above; see the network guide.</p>' : ""}<div class="source-line"><span>paulf.xyz/media · Network guide</span><span>Dated snapshot / ${network.date}</span></div></div>
       `,
     },
     {
-      name: "paul-fleury-network-reference-compact", width: 800, height: 1260,
+      name: "paul-fleury-network-reference-compact", width: 800, height: 1360,
       css: `
         .canvas{--paper:#f3f0e9;--ink:#191919;--muted:#5d574f;--line:#c8c1b5;--highlight:#e6764e;background:var(--paper);color:var(--ink);padding:40px 44px}
         .top{display:flex;align-items:center;gap:18px}.top .mono{font-size:32px;letter-spacing:.7px}
@@ -203,6 +205,7 @@ export async function renderGraphics(root) {
         .step p{font-size:34px;line-height:1.3;color:var(--muted);margin-top:8px}
         .bottom{position:absolute;bottom:32px;left:44px;right:44px;border-top:1px solid var(--line);padding-top:20px}
         .boundary{font-size:32px;line-height:1.3}
+        .timestamp-note{font-size:28px;line-height:1.3;color:var(--muted);margin-top:12px}
         .source-line{font:32px/1.35 IBM,monospace;color:var(--muted);margin-top:12px}
       `,
       body: `
@@ -210,14 +213,14 @@ export async function renderGraphics(root) {
         <div class="network-main">
           <h1>${network.hostname}</h1><p class="intro">Paul Fleury · Personal VPN egress</p>
           <div class="egress-card"><div class="mono">Published IPv4</div><div class="ip">${network.ipv4}</div></div>
-          <div class="effective"><div class="date">Effective from ${network.date}</div><div class="time">${network.localTime}</div><div class="utc">${network.utcTime}</div></div>
+          <div class="effective"><div class="date">Media-kit notice · ${network.date}</div><div class="time">${network.localTime}</div><div class="utc">${network.utcTime}</div></div>
           <div class="flow">
             <div class="step"><span class="number">01</span><div><h2>Check DNS + egress.json</h2><p>Forward + reverse must agree.</p></div></div>
             <div class="step"><span class="number">02</span><div><h2>Allowlist only this host</h2><p>${network.cidr}</p></div></div>
             <div class="step"><span class="number">03</span><div><h2>Keep login + permissions</h2><p>IP is a network signal.</p></div></div>
           </div>
         </div>
-        <div class="bottom"><p class="boundary">Earlier activity is not attributed<br>to Paul from this address alone.</p><div class="source-line">paulf.xyz/media · egress.json</div></div>
+        <div class="bottom"><p class="boundary">Earlier activity is not attributed<br>to Paul from this address alone.</p>${network.timestampDifference ? '<p class="timestamp-note">Upstream time differs.<br>This kit keeps the time above.</p>' : ""}<div class="source-line">paulf.xyz/media · Network guide</div></div>
       `,
     },
   ];
