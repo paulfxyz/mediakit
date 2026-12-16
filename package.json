@@ -1,6 +1,6 @@
 {
   "name": "@paulfxyz/mediakit",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Official media kit for Paul Fleury: approved portrait, biographies, projects, brand assets, public VPN egress reference, and usage guidelines.",
   "private": true,
   "mediakitStatus": "public",

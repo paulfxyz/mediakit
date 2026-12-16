@@ -2,6 +2,13 @@
 
 Versions track the media kit, not the status of the projects described in it. Each entry summarises changes to the public package.
 
+## 1.1.2 · 2026-12-16
+
+- Monthly refresh of the egress reference. Rechecked public DNS (`A` still `151.243.225.214`, no `AAAA`, `PTR` still `paulfleury.network`; checked 2026-12-16) and the server's open ports, then copied the updated, unchanged [`egress.json`](https://github.com/paulfxyz/megamesh/blob/9c9362212f1762a2a99e2279be556bd90be1c9a9/egress.json) from Megamesh revision `9c93622`.
+- The upstream file now carries a `last_verified` block and an extended `rationale` (fake logs). Its source-file change time is `2026-12-16T21:40:19Z`, so the 12-month freshness deadline is now `2027-12-16T21:40:19Z`.
+- Provenance (permalink, blob and SHA-256 hashes, copy time) updated. The owner's confirmed declaration time (18 October 2026 at 18:27:19 WEST) and the disclosed difference from the upstream `since` value are unchanged.
+- Portrait, personal statement, biographies, graphics and permissions are unchanged.
+
 ## 1.1.1 · 2026-10-18
 
 - Refreshed the unchanged egress mirror to [Megamesh revision `c41b445`](https://github.com/paulfxyz/megamesh/blob/c41b445077e573d161a2f21eb93dcaf77d98c47c/egress.json), retaining its original MIT notice and all upstream fields.
