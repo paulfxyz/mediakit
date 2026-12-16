@@ -51,6 +51,8 @@ The root [`egress.json`](../egress.json) is an unchanged mirror of the [Megamesh
 - **Keep time boundaries explicit:** The effective declaration time is distinct from first deployment, first use, source-file publication, or the latest DNS check. A new address needs a new, owner-approved association period; do not carry the old IP's start time onto a reassigned or replacement address.
 - **Preserve the owner's confirmed time:** If the upstream `since` timestamp differs, copy it unchanged and disclose the difference beside the manifest links. Record it in `data/network.json`; do not silently replace the owner's declaration time, edit the mirror to hide a conflict, or claim the two timestamps agree.
 - **Keep scope narrow:** Derive IPv4 `/32` rules only from the reviewed address. An IPv6 addition or a change to the number of public addresses intentionally requires a review of the guide, graphics, and validation.
+- **Run the whole routine:** The full quarterly sequence (observe, upgrade, update data, mirror, verify, report) is [`docs/UPKEEP.md` in Megamesh](https://github.com/paulfxyz/megamesh/blob/main/docs/UPKEEP.md).
+- **Refresh every date:** Set `verification.checkedOn`, rebuild the graphics (`npm run build`) so they print it, update the README's `Kit updated:` line and the guide's dated sentences; `npm test` fails when they lag.
 - **Update the whole reference:** Synchronise the README, network guide, provenance data, and graphics. Preserve earlier versions as dated history rather than presenting a historical IP as currently authorised.
 - **Leave access decisions outside the kit:** Updating these files does not authorise changing a partner's firewall, disabling authentication, changing DNS, or reconfiguring the VPN.
 

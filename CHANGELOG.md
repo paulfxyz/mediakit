@@ -2,6 +2,13 @@
 
 Versions track the media kit, not the status of the projects described in it. Each entry summarises changes to the public package.
 
+## 1.1.4 · 2026-12-16
+
+- Fixed stale dates in the network graphics and guide. The wide graphic's footer said "Dated snapshot / 18 OCT 2026" and the guide said the DNS check was from 18 October; both now show the actual DNS-check date (16 December 2026), taken from `verification.checkedOn`. The compact graphic gained the same line, and the header graphic shows the current kit version.
+- The owner-confirmed declaration time (18 October 2026 at 18:27:19 WEST), the disclosed upstream-timestamp difference, the mirrored `egress.json` and its provenance are unchanged.
+- `npm test` now fails if the README or the network guide omit the current DNS-check date, or if `Kit updated` disagrees with the latest changelog entry.
+- The maintenance guide now points to the full quarterly upkeep routine in [Megamesh `docs/UPKEEP.md`](https://github.com/paulfxyz/megamesh/blob/main/docs/UPKEEP.md).
+
 ## 1.1.3 · 2026-12-16
 
 - Refreshed the unchanged egress mirror again from [Megamesh revision `925ec71`](https://github.com/paulfxyz/megamesh/blob/925ec71fb32b3b51248bd10d7fd2290920eaf7fd/egress.json): the upstream `last_verified.cadence` now correctly says `quarterly` (it said monthly). DNS and server ports were rechecked the same day with no change.

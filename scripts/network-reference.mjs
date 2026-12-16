@@ -68,6 +68,10 @@ export async function loadNetworkReference(root) {
   const shortDate = new Intl.DateTimeFormat("en-GB", {
     timeZone: network.declaration.timezone, day: "2-digit", month: "short", year: "numeric",
   }).format(effective).toUpperCase();
+  const checked = new Date(`${network.verification.checkedOn}T12:00:00Z`);
+  assert(!Number.isNaN(checked.getTime()), "Invalid verification.checkedOn date.");
+  const checkedShort = new Intl.DateTimeFormat("en-GB", { timeZone: "UTC", day: "2-digit", month: "short", year: "numeric" }).format(checked).toUpperCase();
+  const checkedLong = new Intl.DateTimeFormat("en-GB", { timeZone: "UTC", day: "numeric", month: "long", year: "numeric" }).format(checked);
   const zone = network.declaration.effectiveAtLocal.endsWith("+01:00") ? "WEST" : "WET";
   const upstreamClock = new Intl.DateTimeFormat("en-GB", {
     timeZone: network.declaration.timezone, hour: "2-digit", minute: "2-digit",
@@ -79,7 +83,7 @@ export async function loadNetworkReference(root) {
   assert(["GMT", "GMT+01:00"].includes(upstreamOffset));
   const upstreamZone = upstreamOffset === "GMT+01:00" ? "WEST" : "WET";
   return {
-    egress, network, shortDate,
+    egress, network, shortDate, checkedShort, checkedLong,
     localTime: `${wallTime.slice(11)} ${zone}`,
     utcTime: `${effective.toISOString().slice(11, 19)} UTC`,
     upstreamLocalTime: `${upstreamClock} ${upstreamZone}`,

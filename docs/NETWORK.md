@@ -4,7 +4,7 @@
 
 <picture>
   <source media="(max-width: 640px)" srcset="../assets/graphics/paul-fleury-network-reference-compact.png">
-  <img src="../assets/graphics/paul-fleury-network-reference.png" width="100%" alt="Paul Fleury's official VPN egress reference. Hostname paulfleury.network, IPv4 151.243.225.214, single-host allowlist 151.243.225.214/32. This media-kit declaration takes effect on Sunday 18 October 2026 at 18:27:19 WEST, or 17:27:19 UTC. The mirrored upstream timestamp differs, as explained below. Check forward and reverse DNS, scope access narrowly, and keep authentication. No retrospective attribution from the address alone.">
+  <img src="../assets/graphics/paul-fleury-network-reference.png" width="100%" alt="Paul Fleury's official VPN egress reference. Hostname paulfleury.network, IPv4 151.243.225.214, single-host allowlist 151.243.225.214/32. This media-kit declaration takes effect on Sunday 18 October 2026 at 18:27:19 WEST, or 17:27:19 UTC. The mirrored upstream timestamp differs, as explained below. DNS last checked 16 December 2026. Check forward and reverse DNS, scope access narrowly, and keep authentication. No retrospective attribution from the address alone.">
 </picture>
 
 ## Public reference
@@ -17,7 +17,8 @@ The media kit contains an unchanged distribution copy of [`egress.json`](../egre
 | **Official hostname** | `paulfleury.network` ([upstream manifest](https://github.com/paulfxyz/megamesh/blob/main/egress.json)) |
 | **Public IPv4** | `151.243.225.214` ([upstream manifest](https://github.com/paulfxyz/megamesh/blob/main/egress.json), [forward DNS](https://dns.google/resolve?name=paulfleury.network&type=A)) |
 | **Single-host CIDR** | `151.243.225.214/32`, derived from the one published IPv4 address ([upstream manifest](https://github.com/paulfxyz/megamesh/blob/main/egress.json)) |
-| **Reverse DNS** | `151.243.225.214` points back to `paulfleury.network` in the 18 October check ([PTR record](https://dns.google/resolve?name=214.225.243.151.in-addr.arpa&type=PTR)) |
+| **Reverse DNS** | `151.243.225.214` points back to `paulfleury.network` in the 16 December 2026 check ([PTR record](https://dns.google/resolve?name=214.225.243.151.in-addr.arpa&type=PTR)) |
+| **Last DNS check** | 16 December 2026 (`verification.checkedOn` in [`data/network.json`](../data/network.json)); the declaration time below is a separate date |
 | **IPv6 for allowlisting** | None published in this snapshot; do not invent an IPv6 rule ([upstream manifest](https://github.com/paulfxyz/megamesh/blob/main/egress.json), [AAAA lookup](https://dns.google/resolve?name=paulfleury.network&type=AAAA)) |
 
 The hostname is a DNS reference, not a promise of a public website or a contact inbox. Use the [official contact directory](MEDIA-GUIDE.md#official-contact-and-profiles) for questions or an address change.
@@ -59,7 +60,7 @@ dig +short AAAA paulfleury.network
 dig +short -x 151.243.225.214
 ```
 
-For the 18 October 2026 snapshot, the forward IPv4 and reverse hostname agree, and no IPv6 address is published ([A record](https://dns.google/resolve?name=paulfleury.network&type=A), [PTR record](https://dns.google/resolve?name=214.225.243.151.in-addr.arpa&type=PTR), [AAAA lookup](https://dns.google/resolve?name=paulfleury.network&type=AAAA)). DNS agreement helps verify the published network reference; it does not authenticate a human or prove the origin of past traffic.
+For the 16 December 2026 check, the forward IPv4 and reverse hostname agree, and no IPv6 address is published ([A record](https://dns.google/resolve?name=paulfleury.network&type=A), [PTR record](https://dns.google/resolve?name=214.225.243.151.in-addr.arpa&type=PTR), [AAAA lookup](https://dns.google/resolve?name=paulfleury.network&type=AAAA)). DNS agreement helps verify the published network reference; it does not authenticate a human or prove the origin of past traffic.
 
 ## Files, provenance, and reuse
 

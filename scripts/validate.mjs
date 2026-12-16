@@ -50,6 +50,16 @@ for (const doc of ["README.md", "docs/NETWORK.md"]) {
       assert(text.includes(value), `${doc} omits the preserved upstream time: ${value}`);
   }
 }
+// Dates that must follow every refresh: DNS-check date in docs and the "Kit updated" line.
+for (const doc of ["README.md", "docs/NETWORK.md"])
+  assert((await read(doc)).includes(networkReference.checkedLong), `${doc} does not show the current DNS-check date: ${networkReference.checkedLong}`);
+{
+  const top = (await read("CHANGELOG.md")).match(/^## \d+\.\d+\.\d+ · (\d{4}-\d{2}-\d{2})/m);
+  assert(top, "CHANGELOG has no dated top entry.");
+  const topLong = new Intl.DateTimeFormat("en-GB", { timeZone: "UTC", day: "numeric", month: "long", year: "numeric" }).format(new Date(`${top[1]}T12:00:00Z`));
+  assert((await read("README.md")).includes(`Kit updated: ${topLong};`), `README "Kit updated" must match the latest changelog date (${topLong}).`);
+  assert(top[1] >= networkReference.network.verification.checkedOn, "CHANGELOG is older than the DNS-check date.");
+}
 assert((await read("LICENSES/MEGAMESH-MIT.txt")).startsWith("MIT License"));
 assert((await read("LICENSES/NETWORK-REFERENCE.txt")).includes("network access-control administration"));
 assert((await read("LICENSE")).includes("Network-reference exception added 18 October 2026"));

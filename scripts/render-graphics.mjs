@@ -18,6 +18,7 @@ export async function renderGraphics(root) {
     ipv4: escape(reference.ipv4),
     cidr: escape(reference.cidr),
     date: escape(reference.shortDate),
+    checked: escape(reference.checkedShort),
     localTime: escape(reference.localTime),
     utcTime: escape(reference.utcTime),
     timestampDifference: !reference.network.upstream.matchesDeclarationTime,
@@ -180,7 +181,7 @@ export async function renderGraphics(root) {
             <div class="step"><div class="mono">03 / Authenticate</div><h2>A network signal</h2><p>An IP is not a person.<br>Keep login and permissions.</p></div>
           </div>
         </div>
-        <div class="bottom"><p class="boundary">Earlier activity is not attributed to Paul from this address alone.</p>${network.timestampDifference ? '<p class="timestamp-note">The mirrored upstream time differs. This kit keeps the confirmed time above; see the network guide.</p>' : ""}<div class="source-line"><span>paulf.xyz/media · Network guide</span><span>Dated snapshot / ${network.date}</span></div></div>
+        <div class="bottom"><p class="boundary">Earlier activity is not attributed to Paul from this address alone.</p>${network.timestampDifference ? '<p class="timestamp-note">The mirrored upstream time differs. This kit keeps the confirmed time above; see the network guide.</p>' : ""}<div class="source-line"><span>paulf.xyz/media · Network guide</span><span>DNS checked / ${network.checked}</span></div></div>
       `,
     },
     {
@@ -220,7 +221,7 @@ export async function renderGraphics(root) {
             <div class="step"><span class="number">03</span><div><h2>Keep login + permissions</h2><p>IP is a network signal.</p></div></div>
           </div>
         </div>
-        <div class="bottom"><p class="boundary">Earlier activity is not attributed<br>to Paul from this address alone.</p>${network.timestampDifference ? '<p class="timestamp-note">Upstream time differs.<br>This kit keeps the time above.</p>' : ""}<div class="source-line">paulf.xyz/media · Network guide</div></div>
+        <div class="bottom"><p class="boundary">Earlier activity is not attributed<br>to Paul from this address alone.</p>${network.timestampDifference ? '<p class="timestamp-note">Upstream time differs.<br>This kit keeps the time above.</p>' : ""}<div class="source-line">paulf.xyz/media · Network guide<br>DNS checked · ${network.checked}</div></div>
       `,
     },
   ];

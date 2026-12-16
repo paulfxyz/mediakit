@@ -81,7 +81,7 @@ For the context behind how I manage my public presence, read [A note on privacy 
 
 <picture>
   <source media="(max-width: 640px)" srcset="assets/graphics/paul-fleury-network-reference-compact.png">
-  <img src="assets/graphics/paul-fleury-network-reference.png" width="100%" alt="Official VPN egress: paulfleury.network, IPv4 151.243.225.214, allowlist 151.243.225.214/32. Media-kit declaration effective Sunday 18 October 2026 at 18:27:19 WEST, or 17:27:19 UTC. The mirrored upstream timestamp differs; see the network guide. Verify forward and reverse DNS and keep authentication. No retrospective attribution from the address alone.">
+  <img src="assets/graphics/paul-fleury-network-reference.png" width="100%" alt="Official VPN egress: paulfleury.network, IPv4 151.243.225.214, allowlist 151.243.225.214/32. Media-kit declaration effective Sunday 18 October 2026 at 18:27:19 WEST, or 17:27:19 UTC. The mirrored upstream timestamp differs; see the network guide. DNS last checked 16 December 2026. Verify forward and reverse DNS and keep authentication. No retrospective attribution from the address alone.">
 </picture>
 
 **This media-kit designation starts on Sunday, 18 October 2026, at 18:27:19 WEST (17:27:19 UTC).** Earlier activity must not be attributed to me solely because the IP is associated with me now; I do not assume responsibility for prior third-party use or inherited IP reputation.
@@ -164,4 +164,4 @@ The [release ZIP](https://github.com/paulfxyz/mediakit/releases/latest) contains
 
 The [maintenance guide](docs/MAINTAINING.md) covers installation, rebuilding, validation, and packaging. Rebuilding the public assets requires neither the original portrait nor an API key or AI service.
 
-Kit updated: 18 October 2026; the professional-background snapshot remains dated 12 October 2026. Network values have their own verification date and effective-time notice in the [network guide](docs/NETWORK.md).
+Kit updated: 16 December 2026; the professional-background snapshot remains dated 12 October 2026. Network values have their own verification date and effective-time notice in the [network guide](docs/NETWORK.md).
