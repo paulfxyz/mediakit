@@ -23,22 +23,22 @@
     "reviewChangesBeforeApplying": true,
     "dropOnPtrMismatch": true,
     "upstreamStaleAfterMonths": 12,
-    "upstreamStaleAt": "2027-12-16T21:40:19Z"
+    "upstreamStaleAt": "2027-12-16T21:49:42Z"
   },
   "upstream": {
     "sourceOfTruth": "https://github.com/paulfxyz/megamesh/blob/main/egress.json",
-    "permalink": "https://github.com/paulfxyz/megamesh/blob/9c9362212f1762a2a99e2279be556bd90be1c9a9/egress.json",
-    "revision": "9c9362212f1762a2a99e2279be556bd90be1c9a9",
-    "gitBlobSha": "d56cb2797af9d5312727fc898c26cead99902625",
-    "sha256": "b934f6c6ab036acc028bbf00745f353a2d393aa8738fa16432dce3086db5815b",
-    "fileLastChangedAt": "2026-12-16T21:40:19Z",
-    "copiedAt": "2026-12-16T21:40:50.646Z",
+    "permalink": "https://github.com/paulfxyz/megamesh/blob/925ec71fb32b3b51248bd10d7fd2290920eaf7fd/egress.json",
+    "revision": "925ec71fb32b3b51248bd10d7fd2290920eaf7fd",
+    "gitBlobSha": "f0310582a32b1ceea945eec56e0f947d88626d01",
+    "sha256": "bff7db8b1b61a65b4bdf5472405de1dc454452930f847fd8f6730c834394a480",
+    "fileLastChangedAt": "2026-12-16T21:49:42Z",
+    "copiedAt": "2026-12-16T21:50:17.965Z",
     "copyIsVerbatim": true,
     "since": "2026-10-18T17:00:00+01:00",
     "matchesDeclarationTime": false,
     "timestampNotice": "The unchanged upstream since value differs from the owner's confirmed media-kit declaration. For this kit's notice, declaration.effectiveAt governs; the upstream timestamp does not replace it.",
     "license": "LICENSES/MEGAMESH-MIT.txt",
-    "licensePermalink": "https://github.com/paulfxyz/megamesh/blob/9c9362212f1762a2a99e2279be556bd90be1c9a9/LICENSE"
+    "licensePermalink": "https://github.com/paulfxyz/megamesh/blob/925ec71fb32b3b51248bd10d7fd2290920eaf7fd/LICENSE"
   },
   "verification": {
     "checkedOn": "2026-12-16",

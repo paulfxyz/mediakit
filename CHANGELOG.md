@@ -2,6 +2,13 @@
 
 Versions track the media kit, not the status of the projects described in it. Each entry summarises changes to the public package.
 
+## 1.1.3 · 2026-12-16
+
+- Refreshed the unchanged egress mirror again from [Megamesh revision `925ec71`](https://github.com/paulfxyz/megamesh/blob/925ec71fb32b3b51248bd10d7fd2290920eaf7fd/egress.json): the upstream `last_verified.cadence` now correctly says `quarterly` (it said monthly). DNS and server ports were rechecked the same day with no change.
+- Source-file change time `2026-12-16T21:49:42Z`; the 12-month freshness deadline is now `2027-12-16T21:49:42Z`. Provenance hashes and copy time updated.
+- The declaration time, the disclosed upstream-timestamp difference, portrait, biographies, graphics and permissions are unchanged.
+- From now on the kit and its egress mirror are refreshed every quarter, not every month.
+
 ## 1.1.2 · 2026-12-16
 
 - Monthly refresh of the egress reference. Rechecked public DNS (`A` still `151.243.225.214`, no `AAAA`, `PTR` still `paulfleury.network`; checked 2026-12-16) and the server's open ports, then copied the updated, unchanged [`egress.json`](https://github.com/paulfxyz/megamesh/blob/9c9362212f1762a2a99e2279be556bd90be1c9a9/egress.json) from Megamesh revision `9c93622`.

@@ -88,7 +88,7 @@ For the context behind how I manage my public presence, read [A note on privacy 
 
 The [network guide](docs/NETWORK.md) explains the time boundary, DNS checks, `/32` scope, and stale-address safeguards. The root [`egress.json`](egress.json) is an unchanged copy of the [Megamesh source of truth](https://github.com/paulfxyz/megamesh/blob/main/egress.json), with precise declaration and provenance details in [`data/network.json`](data/network.json); its original `purpose` field is not personal-authentication proof or evidence of earlier traffic.
 
-**Timestamp discrepancy:** The preserved [upstream revision](https://github.com/paulfxyz/megamesh/blob/9c9362212f1762a2a99e2279be556bd90be1c9a9/egress.json) says **17:00 WEST (16:00 UTC)** on the same date, not the start time of this media-kit notice. I confirm the **18:27:19 WEST** time above for this declaration; the copied source is left untouched, and [`data/network.json`](data/network.json) records the difference explicitly.
+**Timestamp discrepancy:** The preserved [upstream revision](https://github.com/paulfxyz/megamesh/blob/925ec71fb32b3b51248bd10d7fd2290920eaf7fd/egress.json) says **17:00 WEST (16:00 UTC)** on the same date, not the start time of this media-kit notice. I confirm the **18:27:19 WEST** time above for this declaration; the copied source is left untouched, and [`data/network.json`](data/network.json) records the difference explicitly.
 
 This is a network reference, not personal-authentication proof or a determination of legal responsibility. Use the current manifest and DNS before acting; the supplied copy and graphics are dated snapshots.
 
