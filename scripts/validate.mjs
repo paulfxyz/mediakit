@@ -50,6 +50,15 @@ for (const doc of ["README.md", "docs/NETWORK.md"]) {
       assert(text.includes(value), `${doc} omits the preserved upstream time: ${value}`);
   }
 }
+// The mirrored upstream last_verified stamp must agree with the kit's own check record.
+{
+  const lv = networkReference.egress.last_verified;
+  const v = networkReference.network.verification;
+  assert.equal(lv.date, v.checkedOn, "Mirrored last_verified.date differs from verification.checkedOn.");
+  assert(v.checkedAt.startsWith(v.checkedOn), "verification.checkedAt must fall on verification.checkedOn.");
+  if (lv.at) assert.equal(lv.at, v.checkedAt, "Mirrored last_verified.at differs from verification.checkedAt.");
+  assert(/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(networkReference.network.upstream.copiedAt), "copiedAt must be ISO with milliseconds.");
+}
 // Dates that must follow every refresh: DNS-check date in docs and the "Kit updated" line.
 for (const doc of ["README.md", "docs/NETWORK.md"])
   assert((await read(doc)).includes(networkReference.checkedLong), `${doc} does not show the current DNS-check date: ${networkReference.checkedLong}`);

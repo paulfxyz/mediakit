@@ -2,6 +2,12 @@
 
 Versions track the media kit, not the status of the projects described in it. Each entry summarises changes to the public package.
 
+## 1.1.6 · 2026-12-16
+
+- Refreshed the unchanged egress mirror from [Megamesh revision `58f828e`](https://github.com/paulfxyz/megamesh/blob/58f828ee01d49f4cf36f80799a71e23ba53e28b9/egress.json): `last_verified` now also carries the exact check time, `2026-12-16T22:18:40Z` (`at`, with `at_local` and `timezone`). DNS (A, AAAA, PTR) and the server audit were re-run at that time with no change.
+- Source-file change time `2026-12-16T22:19:12Z`; the 12-month freshness deadline is now `2027-12-16T22:19:12Z`. The network guide shows the check time, `data/network.json` records it as `verification.checkedAt`, and `npm test` now compares it with the mirrored `last_verified` stamp.
+- Declaration time, the disclosed upstream-timestamp difference, graphics design, portrait and permissions are unchanged.
+
 ## 1.1.5 · 2026-12-16
 
 - Network graphics now lead with the DNS verification date (16 December 2026) instead of the October declaration date. The wide graphic's card reads "DNS last verified" with the declaration time as a smaller line underneath; the compact graphic reads "DNS verified" followed by the declaration time.
