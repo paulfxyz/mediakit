@@ -2,6 +2,12 @@
 
 Versions track the media kit, not the status of the projects described in it. Each entry summarises changes to the public package.
 
+## 1.1.5 · 2026-12-16
+
+- Network graphics now lead with the DNS verification date (16 December 2026) instead of the October declaration date. The wide graphic's card reads "DNS last verified" with the declaration time as a smaller line underneath; the compact graphic reads "DNS verified" followed by the declaration time.
+- The project-map graphic said "Reference map · October 2026"; it now says "Projects as of 12 OCT 2026", read from `data/profile.json`, because that is the date the project descriptions were last confirmed.
+- The declaration time (18 October 2026, 18:27:19 WEST), the mirrored `egress.json` and the disclosed upstream-timestamp difference are unchanged.
+
 ## 1.1.4 · 2026-12-16
 
 - Fixed stale dates in the network graphics and guide. The wide graphic's footer said "Dated snapshot / 18 OCT 2026" and the guide said the DNS check was from 18 October; both now show the actual DNS-check date (16 December 2026), taken from `verification.checkedOn`. The compact graphic gained the same line, and the header graphic shows the current kit version.

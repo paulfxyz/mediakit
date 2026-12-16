@@ -11,6 +11,7 @@ export async function renderGraphics(root) {
   const read = (p) => fs.readFile(path.join(root, p));
   const pkg = JSON.parse(await read("package.json"));
   const reference = await loadNetworkReference(root);
+  const profileAsOf = new Intl.DateTimeFormat("en-GB", { timeZone: "UTC", day: "2-digit", month: "short", year: "numeric" }).format(new Date(`${JSON.parse(await read("data/profile.json")).asOf}T12:00:00Z`)).toUpperCase();
   const escape = value => String(value).replace(/[&<>"']/g, char =>
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
   const network = {
@@ -100,7 +101,7 @@ export async function renderGraphics(root) {
         .dot{width:8px;height:8px;background:#ce633f;display:inline-block;margin-right:9px}
       `,
       body: `
-        <div class="top mono"><span>Paul Fleury / selected work</span><span>Reference map · October 2026</span></div>
+        <div class="top mono"><span>Paul Fleury / selected work</span><span>Projects as of ${profileAsOf}</span></div>
         <h1>Different kinds of work.<br>A common instinct to build.</h1>
         <p class="sub">A company, a public-good direction, and room for useful experiments.</p>
         <div class="lead-grid"><div class="lead"><div class="mono">Main business</div><h2>Openline</h2><p>eSIM connectivity for travellers.</p></div><div class="lead secondary"><div class="mono">Public-good initiative</div><h2>Enki</h2><p>Decentralised, local-first AI.</p></div></div>
@@ -154,6 +155,7 @@ export async function renderGraphics(root) {
         .date{font-size:34px;font-weight:700;margin-top:14px;line-height:1.25}
         .time{font:32px/1.4 IBM,monospace;margin-top:8px}
         .utc{font-size:24px;color:#d2ccc3;margin-top:6px}
+        .decl{margin-top:22px;font-size:20px!important}
         .flow{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:32px}
         .step{position:relative;border-top:3px solid var(--line);padding-top:20px;min-height:174px}
         .flow::before,.flow::after{content:"→";position:absolute;top:64px;font-size:28px;color:var(--muted)}
@@ -173,7 +175,7 @@ export async function renderGraphics(root) {
           <p class="intro">A public egress reference for companies, partners, and friends.</p>
           <div class="egress-card">
             <div><div class="mono">Published IPv4</div><div class="ip">${network.ipv4}</div><p class="ip-note">One host. Scope an allowlist to /32.</p></div>
-            <div class="effective"><div class="mono">Media-kit declaration from</div><div class="date">${network.date}</div><div class="time">${network.localTime}</div><div class="utc">${network.utcTime}</div></div>
+            <div class="effective"><div class="mono">DNS last verified</div><div class="date">${network.checked}</div><div class="utc">A, AAAA and PTR rechecked</div><div class="mono decl">Declaration in force since</div><div class="utc">${network.date} · ${network.localTime} · ${network.utcTime}</div></div>
           </div>
           <div class="flow">
             <div class="step"><div class="mono">01 / Verify</div><h2>DNS + egress.json</h2><p>Forward and reverse DNS<br>must match the manifest.</p></div>
@@ -214,7 +216,7 @@ export async function renderGraphics(root) {
         <div class="network-main">
           <h1>${network.hostname}</h1><p class="intro">Paul Fleury · Personal VPN egress</p>
           <div class="egress-card"><div class="mono">Published IPv4</div><div class="ip">${network.ipv4}</div></div>
-          <div class="effective"><div class="date">Media-kit notice · ${network.date}</div><div class="time">${network.localTime}</div><div class="utc">${network.utcTime}</div></div>
+          <div class="effective"><div class="date">DNS verified · ${network.checked}</div><div class="utc">Declaration since ${network.date}</div><div class="utc">${network.localTime} · ${network.utcTime}</div></div>
           <div class="flow">
             <div class="step"><span class="number">01</span><div><h2>Check DNS + egress.json</h2><p>Forward + reverse must agree.</p></div></div>
             <div class="step"><span class="number">02</span><div><h2>Allowlist only this host</h2><p>${network.cidr}</p></div></div>
