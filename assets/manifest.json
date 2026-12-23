@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "kitVersion": "1.1.6",
+  "kitVersion": "1.1.7",
   "publicationStatus": "public",
   "sourceImageCount": 1,
   "maximumPortraitDimension": 512,
@@ -329,8 +329,8 @@
       "format": "png",
       "width": 1600,
       "height": 600,
-      "bytes": 158964,
-      "sha256": "ef1dc25d5e26b4b749902a681bc12dd031597740bdba7a7d98371e9959a21779",
+      "bytes": 158884,
+      "sha256": "48df9da25045b971bd1bbc73104e28cbc4a60be599f084ac6cd0fe3dd3b057f6",
       "license": "Paul Fleury Media Permission 1.0",
       "licenseFile": "LICENSE"
     },
@@ -340,8 +340,8 @@
       "format": "webp",
       "width": 1600,
       "height": 600,
-      "bytes": 51966,
-      "sha256": "37be006d0aec833eeea40d74ec660fb605a25c6bda235f581e9b1cf3a0407552",
+      "bytes": 51994,
+      "sha256": "05f2fcc544a494a654deaaf0731d30499d273533063d09d6f28f483849d52548",
       "license": "Paul Fleury Media Permission 1.0",
       "licenseFile": "LICENSE"
     },
@@ -351,8 +351,8 @@
       "format": "png",
       "width": 800,
       "height": 1360,
-      "bytes": 149678,
-      "sha256": "28d20c3fe013e02f69868466ea2500db7b9f402a1d08bb3ed0dff75c8974aebd",
+      "bytes": 150114,
+      "sha256": "d899aae8a8e866d7a2132ffb94cd15447ae1e919385d8d1bf8875102e1a1f20a",
       "license": "Paul Fleury Network Reference Permission 1.0",
       "licenseFile": "LICENSES/NETWORK-REFERENCE.txt"
     },
@@ -362,8 +362,8 @@
       "format": "webp",
       "width": 800,
       "height": 1360,
-      "bytes": 88638,
-      "sha256": "18a484554e86a08e1799f2f5cefb6f50848910e5cb4f6f324c12cd95aa8528db",
+      "bytes": 88820,
+      "sha256": "147e70d1354e6da00e9a972f2bc75986ccd7aad85b04757ff493e004b696b8c5",
       "license": "Paul Fleury Network Reference Permission 1.0",
       "licenseFile": "LICENSES/NETWORK-REFERENCE.txt"
     },
@@ -373,8 +373,8 @@
       "format": "png",
       "width": 1600,
       "height": 1000,
-      "bytes": 157763,
-      "sha256": "92ea7713b4fcbd2e056399ea99bd6061ef96d1202298d8b42defa8f042dae78d",
+      "bytes": 158166,
+      "sha256": "0d52a5865372b3c99b31f61666333bca78352324cb9ba83a056a507cf0f620f6",
       "license": "Paul Fleury Network Reference Permission 1.0",
       "licenseFile": "LICENSES/NETWORK-REFERENCE.txt"
     },
@@ -384,8 +384,8 @@
       "format": "webp",
       "width": 1600,
       "height": 1000,
-      "bytes": 98792,
-      "sha256": "68805c55383f7ca8e528ecfeed0c3d013368195d8f338daae3e4b56108cfbd11",
+      "bytes": 98912,
+      "sha256": "8cc43fc120d371281d6dd3dffee7bd0982822e62b7fb0b1d472bd233063fb0dc",
       "license": "Paul Fleury Network Reference Permission 1.0",
       "licenseFile": "LICENSES/NETWORK-REFERENCE.txt"
     },

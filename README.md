@@ -81,14 +81,14 @@ For the context behind how I manage my public presence, read [A note on privacy 
 
 <picture>
   <source media="(max-width: 640px)" srcset="assets/graphics/paul-fleury-network-reference-compact.png">
-  <img src="assets/graphics/paul-fleury-network-reference.png" width="100%" alt="Official VPN egress: paulfleury.network, IPv4 151.243.225.214, allowlist 151.243.225.214/32. Media-kit declaration effective Sunday 18 October 2026 at 18:27:19 WEST, or 17:27:19 UTC. The mirrored upstream timestamp differs; see the network guide. DNS last checked 16 December 2026. Verify forward and reverse DNS and keep authentication. No retrospective attribution from the address alone.">
+  <img src="assets/graphics/paul-fleury-network-reference.png" width="100%" alt="Official VPN egress: paulfleury.network, IPv4 151.243.225.214, allowlist 151.243.225.214/32. Media-kit declaration effective Sunday 18 October 2026 at 18:27:19 WEST, or 17:27:19 UTC. The mirrored upstream timestamp differs; see the network guide. DNS last checked 23 December 2026. Verify forward and reverse DNS and keep authentication. No retrospective attribution from the address alone.">
 </picture>
 
 **This media-kit designation starts on Sunday, 18 October 2026, at 18:27:19 WEST (17:27:19 UTC).** Earlier activity must not be attributed to me solely because the IP is associated with me now; I do not assume responsibility for prior third-party use or inherited IP reputation.
 
 The [network guide](docs/NETWORK.md) explains the time boundary, DNS checks, `/32` scope, and stale-address safeguards. The root [`egress.json`](egress.json) is an unchanged copy of the [Megamesh source of truth](https://github.com/paulfxyz/megamesh/blob/main/egress.json), with precise declaration and provenance details in [`data/network.json`](data/network.json); its original `purpose` field is not personal-authentication proof or evidence of earlier traffic.
 
-**Timestamp discrepancy:** The preserved [upstream revision](https://github.com/paulfxyz/megamesh/blob/58f828ee01d49f4cf36f80799a71e23ba53e28b9/egress.json) says **17:00 WEST (16:00 UTC)** on the same date, not the start time of this media-kit notice. I confirm the **18:27:19 WEST** time above for this declaration; the copied source is left untouched, and [`data/network.json`](data/network.json) records the difference explicitly.
+**Timestamp discrepancy:** The preserved [upstream revision](https://github.com/paulfxyz/megamesh/blob/42d7d3d488a3ee97ca25131113a718ee5e078d93/egress.json) says **17:00 WEST (16:00 UTC)** on the same date, not the start time of this media-kit notice. I confirm the **18:27:19 WEST** time above for this declaration; the copied source is left untouched, and [`data/network.json`](data/network.json) records the difference explicitly.
 
 This is a network reference, not personal-authentication proof or a determination of legal responsibility. Use the current manifest and DNS before acting; the supplied copy and graphics are dated snapshots.
 
@@ -164,4 +164,4 @@ The [release ZIP](https://github.com/paulfxyz/mediakit/releases/latest) contains
 
 The [maintenance guide](docs/MAINTAINING.md) covers installation, rebuilding, validation, and packaging. Rebuilding the public assets requires neither the original portrait nor an API key or AI service.
 
-Kit updated: 16 December 2026; the professional-background snapshot remains dated 12 October 2026. Network values have their own verification date and effective-time notice in the [network guide](docs/NETWORK.md).
+Kit updated: 23 December 2026; the professional-background snapshot remains dated 12 October 2026. Network values have their own verification date and effective-time notice in the [network guide](docs/NETWORK.md).

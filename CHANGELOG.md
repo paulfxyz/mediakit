@@ -2,6 +2,13 @@
 
 Versions track the media kit, not the status of the projects described in it. Each entry summarises changes to the public package.
 
+## 1.1.7 · 2026-12-23
+
+- Refreshed the unchanged egress mirror from [Megamesh revision `42d7d3d`](https://github.com/paulfxyz/megamesh/blob/42d7d3d488a3ee97ca25131113a718ee5e078d93/egress.json): only the `last_verified` date and time changed, to `2026-12-23T09:32:08Z`.
+- DNS rechecked on 23 December 2026: `A` is `151.243.225.214`, there is no `AAAA`, and `PTR` is `paulfleury.network`.
+- Source-file change time `2026-12-23T09:32:44Z`; the 12-month freshness deadline is now `2027-12-23T09:32:44Z`. Network graphics, guide dates and provenance updated.
+- Declaration time, the disclosed upstream-timestamp difference, portrait, biographies, statements and permissions are unchanged.
+
 ## 1.1.6 · 2026-12-16
 
 - Refreshed the unchanged egress mirror from [Megamesh revision `58f828e`](https://github.com/paulfxyz/megamesh/blob/58f828ee01d49f4cf36f80799a71e23ba53e28b9/egress.json): `last_verified` now also carries the exact check time, `2026-12-16T22:18:40Z` (`at`, with `at_local` and `timezone`). DNS (A, AAAA, PTR) and the server audit were re-run at that time with no change.
